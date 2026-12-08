@@ -1,6 +1,6 @@
 {
  "2027-28": {
-  "listedAt": "2026-12-08T03:27:07Z",
+  "listedAt": "2026-12-08T09:13:12Z",
   "listings": {
    "Htm/House": 13,
    "Htm/Senate": 33,
@@ -10,8 +10,8 @@
   "files": 92,
   "bytes": 2494179,
   "fetch": {
-   "ok": 92,
-   "skip": 0,
+   "ok": 0,
+   "skip": 92,
    "fail": 0,
    "sizemismatch": 0
   }

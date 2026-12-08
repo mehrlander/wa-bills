@@ -10,18 +10,32 @@ and pushes, so progress survives an interrupted session.
 
 Usage:
     python3 bills/texts/fetch-texts.py [--dry-run] [--no-git] [--only 2025-26]
+    python3 bills/texts/fetch-texts.py --refresh-listing --only 2027-28 --no-git
+
+--refresh-listing (needs --only) first re-reads that biennium's four
+directory listings and replaces its manifest records with what the server
+lists now, then fetches whatever is new or changed in size. The daily
+WSL fetch workflow runs it for the open biennium. A listing the server
+does not have yet (a biennium before its first prefiled bill) is noted in
+meta.json, not treated as a failure, and leaves that chunk's manifest
+records as they were.
 
 Failures land in the log and in fetch-failures.txt beside the log; the
 script continues past them. Rerun to retry.
 """
 
 import argparse
+import html
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -41,6 +55,85 @@ TRAILER = ("Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n"
            "Claude-Session: https://claude.ai/code/session_01M9eSFKFpXUEU9GZXasatiG")
 
 log_lock = threading.Lock()
+
+# One file row of an IIS directory listing:
+#  12/7/2026  2:21 PM        67189 <A HREF="/Biennium/.../1001.htm">1001.htm</A>
+# Directory rows carry "&lt;dir&gt;" in place of a size and do not match.
+LISTING_ROW = re.compile(r'\s(\d+)\s+<A HREF="[^"]*">([^<]+)</A>', re.I)
+
+
+def read_listing(b, fmt, ch):
+    """Return [(name, size)] for one listing, or None if the server has none."""
+    url = f"{BASE}/{b}/{fmt}/Bills/{urllib.parse.quote(ch + ' Bills')}/"
+    req = urllib.request.Request(url, headers={"User-Agent": "wa-bills fetch"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            body = r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+    return [(html.unescape(name), int(size))
+            for size, name in LISTING_ROW.findall(body)]
+
+
+def refresh_listing(b, logfile):
+    """Replace biennium b's manifest records with the server's listings.
+
+    Returns a meta record: per-chunk file counts, or "absent" where the
+    server has no listing, or "error: ..." where it could not be read. A
+    chunk that is absent or unreadable keeps its earlier manifest records.
+    """
+    path = TEXTS / "manifest.json"
+    manifest = json.load(open(path))
+    old = {}
+    for e in manifest:
+        if e["biennium"] == b:
+            old.setdefault((e["fmt"], e["chamber"]), []).append(e)
+    fresh, listings = [], {}
+    for fmt in FORMATS[::-1]:          # Htm before Xml, as the manifest orders them
+        for ch in CHAMBERS:
+            key = f"{fmt}/{ch}"
+            try:
+                rows = read_listing(b, fmt, ch)
+            except Exception as e:     # network trouble: keep what we had
+                listings[key] = f"error: {e}"[:200]
+                log(f"listing {b}/{key}: {listings[key]}", logfile)
+                fresh += old.get((fmt, ch), [])
+                continue
+            if rows is None:
+                listings[key] = "absent"
+                log(f"listing {b}/{key}: absent on the server", logfile)
+                fresh += old.get((fmt, ch), [])
+                continue
+            listings[key] = len(rows)
+            fresh += [{"biennium": b, "fmt": fmt, "chamber": ch,
+                       "name": n, "size": z} for n, z in rows]
+    # Keep the manifest's existing order: the biennium's block stays where
+    # it was, and a new biennium is appended.
+    at = next((i for i, e in enumerate(manifest) if e["biennium"] == b),
+              len(manifest))
+    rest = [e for e in manifest if e["biennium"] != b]
+    at = sum(1 for e in manifest[:at] if e["biennium"] != b)
+    manifest = rest[:at] + fresh + rest[at:]
+    with open(path, "w") as f:
+        f.write(json.dumps(manifest, separators=(",", ":")))
+    before = sum(len(v) for v in old.values())
+    log(f"listing {b}: {len(fresh)} manifest records (was {before}): "
+        f"{listings}", logfile)
+    return {"listedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "listings": listings, "files": len(fresh),
+            "bytes": sum(e["size"] for e in fresh)}
+
+
+def write_meta(b, record):
+    """Record the last listing refresh and fetch for biennium b."""
+    path = TEXTS / "meta.json"
+    meta = json.load(open(path)) if path.exists() else {}
+    meta[b] = record
+    with open(path, "w") as f:
+        json.dump(dict(sorted(meta.items(), reverse=True)), f, indent=1)
+        f.write("\n")
 
 
 def log(msg, logfile):
@@ -103,14 +196,21 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-git", action="store_true")
     ap.add_argument("--only", help="restrict to one biennium")
+    ap.add_argument("--refresh-listing", action="store_true",
+                    help="re-read the --only biennium's listings into the "
+                    "manifest before fetching")
     ap.add_argument("--logdir", default="/tmp/claude-0/-home-user-wa-bills/"
                     "dc737e7d-ada4-5037-9f38-020df3e65451/scratchpad")
     args = ap.parse_args()
+    if args.refresh_listing and not args.only:
+        ap.error("--refresh-listing needs --only <biennium>")
 
     logdir = Path(args.logdir)
     logdir.mkdir(parents=True, exist_ok=True)
     logfile = logdir / "fetch-texts.log"
     failfile = logdir / "fetch-failures.txt"
+
+    meta = refresh_listing(args.only, logfile) if args.refresh_listing else None
 
     manifest = json.load(open(TEXTS / "manifest.json"))
     branch = git(["rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip()
@@ -122,9 +222,7 @@ def main():
                             []).append(e)
 
     grand = {"ok": 0, "skip": 0, "fail": 0, "sizemismatch": 0}
-    for b in BIENNIA:
-        if args.only and b != args.only:
-            continue
+    for b in [args.only] if args.only else BIENNIA:
         for fmt in FORMATS:
             for ch in CHAMBERS:
                 chunk = by_chunk.get((b, fmt, ch), [])
@@ -165,6 +263,9 @@ def main():
                         f"commits accumulate locally", logfile)
 
     log(f"all chunks done: {grand}", logfile)
+    if meta is not None and not args.dry_run:
+        meta["fetch"] = grand
+        write_meta(args.only, meta)
     if grand["fail"] or grand["sizemismatch"]:
         log(f"see {failfile}", logfile)
         sys.exit(1)

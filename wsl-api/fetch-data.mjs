@@ -19,6 +19,13 @@
 //   npm run wsl-fetch -- --full        refetch everything, including rcws
 //   node wsl-api/fetch-data.mjs --since 1/1/2025 --biennium 2025-26 --limit 50
 //   node wsl-api/fetch-data.mjs --core <url>   override the wsl-core.js source
+//   node wsl-api/fetch-data.mjs --print-bienniums [--date 2026-12-08]
+//                                      print the biennia to refresh, open first
+//   node wsl-api/fetch-data.mjs --self-check   test the biennium date rule
+//
+// Without --biennium the script fetches the open biennium by the calendar
+// (see openBiennium below), so a scheduled run follows the legislature from
+// one biennium to the next without an edit.
 //
 // Requires direct network access to wslwebservices.leg.wa.gov and
 // raw.githubusercontent.com (Node 18+ has global fetch). In a Claude Code
@@ -38,9 +45,53 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
     const i = args.indexOf('--' + name);
-    return i >= 0 ? args[i + 1] : dflt;
+    return i >= 0 && args[i + 1] ? args[i + 1] : dflt;
 };
-const BIENNIUM = opt('biennium', '2025-26');
+
+// --- The biennium date rule (the one place it lives) ----------------------
+// A biennium starts in an odd year (2027-28 starts 2027). Prefiling for it
+// opens in December of the even year before, so from December 1 of an even
+// year the next biennium is the open one: 2026-12-01 through 2028-11-30 is
+// 2027-28. During that December the biennium just ending is the closing one,
+// which the workflow still refreshes incrementally. Dates are read in UTC.
+// (web-tools' wsl-core currentBiennium() is year-only and so misses December.)
+const bienniumName = (start) => `${start}-${String((start + 1) % 100).padStart(2, '0')}`;
+const openBiennium = (d = new Date()) => {
+    const y = d.getUTCFullYear(), dec = d.getUTCMonth() === 11;
+    return bienniumName(y % 2 ? y : dec ? y + 1 : y - 1);
+};
+const closingBiennium = (d = new Date()) => {
+    const y = d.getUTCFullYear();
+    return y % 2 === 0 && d.getUTCMonth() === 11 ? bienniumName(y - 1) : null;
+};
+
+if (args.includes('--self-check')) {
+    const cases = [
+        ['2025-01-01', '2025-26', null], ['2026-11-30', '2025-26', null],
+        ['2026-12-01', '2027-28', '2025-26'], ['2026-12-31', '2027-28', '2025-26'],
+        ['2027-01-01', '2027-28', null], ['2027-12-15', '2027-28', null],
+        ['2028-11-30', '2027-28', null], ['2028-12-01', '2029-30', '2027-28'],
+        ['1998-12-07', '1999-00', '1997-98'], ['2099-06-01', '2099-00', null],
+    ];
+    let bad = 0;
+    for (const [day, open, closing] of cases) {
+        const d = new Date(day + 'T12:00:00Z');
+        const got = [openBiennium(d), closingBiennium(d)];
+        if (got[0] !== open || got[1] !== closing) {
+            bad++;
+            console.error(`FAIL ${day}: got ${got.join(' / ')}, want ${open} / ${closing}`);
+        }
+    }
+    console.log(`biennium self-check: ${cases.length - bad}/${cases.length} pass`);
+    process.exit(bad ? 1 : 0);
+}
+if (args.includes('--print-bienniums')) {
+    const at = opt('date') ? new Date(opt('date') + 'T12:00:00Z') : new Date();
+    console.log([openBiennium(at), closingBiennium(at)].filter(Boolean).join(' '));
+    process.exit(0);
+}
+
+const BIENNIUM = opt('biennium', openBiennium());
 // The legislation endpoint is date-based, not biennium-scoped; default the
 // lower bound to the biennium's own start year so a past-year fetch reaches
 // back far enough (and no further than needed).

@@ -101,5 +101,9 @@ transform and classification code.
 
 The [`WSL fetch` Action](../.github/workflows/wsl-fetch.yml) runs it on a
 session-aware schedule (daily December through April, monthly heartbeat
-otherwise) and commits the result. Manual dispatch from the Actions tab
-takes a biennium, a per-bill fetch cap, and a --full flag.
+otherwise) and commits the result. It fetches the open biennium by the
+calendar: from December 1 of an even year, when prefiling starts, that is
+the next one (2027-28 from 2026-12-01), and during that December the
+closing biennium also gets an incremental refresh. `fetch-data.mjs
+--self-check` tests the rule. Manual dispatch from the Actions tab takes a
+biennium (blank for the open one), a per-bill fetch cap, and a --full flag.

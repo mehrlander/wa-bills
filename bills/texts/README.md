@@ -24,12 +24,5 @@ size is complete. `fetch-texts.py` populates the tree from the manifest;
 it is resumable and safe to rerun (skips complete files, retries the
 rest).
 
-Since 2026-12-08 the daily [`WSL fetch` Action](../../.github/workflows/wsl-fetch.yml)
-keeps the open biennium current: `fetch-texts.py --refresh-listing --only
-<biennium>` re-reads that biennium's four listings into `manifest.json`
-and downloads what is new or changed in size. `meta.json` records each
-refresh: when it ran, the file count per listing (or `absent` where the
-server has none yet), and the fetch counts.
-
 This import is the deliberate exception to the repo's `*.htm`/`*.xml`
 gitignore guard; see the carve-out in `.gitignore`.

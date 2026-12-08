@@ -61,6 +61,6 @@ DRS bill tracker page; it loads from `wsl-api/data/` and `bills/content/`.
 
 ## Freshness
 
-The [`WSL fetch` Action](.github/workflows/wsl-fetch.yml) refreshes [`wsl-api/snapshots/`](wsl-api/snapshots/) and the open biennium's [`bills/texts/`](bills/texts/). It runs daily from December through April, during prefiling and the legislative session, and monthly from May through November. Every scheduled run commits, including a run that finds no data changes. The commit history therefore records each date the API was checked.
+The [`WSL fetch` Action](.github/workflows/wsl-fetch.yml) fetches the open biennium by the calendar. A biennium starts in an odd year. Prefiling, the filing of bills before the session convenes, opens on December 1 of the year before. From that date, the new biennium is the open one; 2027-28 opened on 2026-12-01.
 
-The Action fetches the open biennium by the calendar. A biennium starts in an odd year. Prefiling for it opens on December 1 of the year before. From that date, the new biennium is the open one; 2027-28 opened on 2026-12-01.
+The Action refreshes [`wsl-api/snapshots/`](wsl-api/snapshots/) and the open biennium's [`bills/texts/`](bills/texts/). It runs daily from December through April, during prefiling and the legislative session, and monthly from May through November. Every scheduled run commits, including a run that finds no data changes. Each such commit records in the history the date the API was checked.

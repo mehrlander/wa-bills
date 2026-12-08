@@ -1,6 +1,7 @@
 name: WSL fetch
 
-# Refreshes the WSL snapshot stores under wsl-api/snapshots/<biennium>/.
+# Refreshes the WSL snapshot stores under wsl-api/snapshots/<biennium>/ and
+# the open biennium's bill texts under bills/texts/<biennium>/.
 # This repo is the data home; the pages that display the snapshot live in
 # mehrlander/web-tools and fetch it from here. Runners have open egress, so
 # this reaches wslwebservices.leg.wa.gov directly (sandboxed sessions can't).
@@ -11,6 +12,13 @@ name: WSL fetch
 # daily December through April, monthly heartbeat otherwise. Special
 # sessions are covered by manual dispatch (or temporarily widening the
 # daily window).
+#
+# Which biennium: without a biennium input, the open one by the calendar
+# (fetch-data.mjs openBiennium: from December of an even year, the next one).
+# During that December the closing biennium also gets a cheap incremental
+# refresh. Bill texts are refreshed for the fetched biennium only: its
+# directory listings are re-read into bills/texts/manifest.json and new or
+# resized files are downloaded (about 10k files over a whole biennium).
 #
 # Scheduled runs always commit: real data changes when there are any, and a
 # meta.json-only "heartbeat" commit when there are none. The heartbeat is
@@ -25,9 +33,9 @@ on:
   workflow_dispatch:
     inputs:
       biennium:
-        description: 'Which biennium to fetch (e.g. 2025-26, 2023-24). Output lands in wsl-api/snapshots/<biennium>/.'
+        description: 'Which biennium to fetch (e.g. 2025-26). Blank = the open biennium by the calendar. Output lands in wsl-api/snapshots/<biennium>/.'
         required: false
-        default: '2025-26'
+        default: ''
       limit:
         description: 'Cap per-bill fetches (--limit). Blank = fetch all (default). Enter e.g. 5 to smoke-test.'
         required: false
@@ -62,24 +70,49 @@ jobs:
       - run: npm install
 
       - name: Fetch bill data
+        env:
+          IN_BIENNIUM: ${{ inputs.biennium }}
+          IN_LIMIT: ${{ inputs.limit }}
+          IN_FULL: ${{ inputs.full }}
+          EVENT: ${{ github.event_name }}
         run: |
-          # On a scheduled run `inputs` is empty: the biennium falls back to
-          # the script's default (the open biennium) and --full is forced.
-          ARGS=()
-          if [ -n "${{ inputs.biennium }}" ]; then ARGS+=(--biennium "${{ inputs.biennium }}"); fi
-          if [ -n "${{ inputs.limit }}" ]; then ARGS+=(--limit "${{ inputs.limit }}"); fi
-          if [ "${{ inputs.full }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then ARGS+=(--full); fi
-          echo "Running: npm run wsl-fetch -- ${ARGS[*]}"
-          npm run wsl-fetch -- "${ARGS[@]}"
+          # On a scheduled run `inputs` is empty: the biennium is the open one
+          # (plus the closing one in December of an even year) and --full is
+          # forced for the open one.
+          if [ -n "$IN_BIENNIUM" ]; then
+            BIENNIA="$IN_BIENNIUM"
+          else
+            BIENNIA="$(node wsl-api/fetch-data.mjs --print-bienniums)"
+          fi
+          read -r FIRST REST <<< "$BIENNIA"
+          echo "TEXTS_BIENNIUM=$FIRST" >> "$GITHUB_ENV"
+          for B in $BIENNIA; do
+            ARGS=(--biennium "$B")
+            if [ -n "$IN_LIMIT" ]; then ARGS+=(--limit "$IN_LIMIT"); fi
+            # The closing biennium is refreshed incrementally: lists only,
+            # plus any bill whose cites are not cached yet.
+            if [ "$B" = "$FIRST" ] && { [ "$IN_FULL" = "true" ] || [ "$EVENT" = "schedule" ]; }; then ARGS+=(--full); fi
+            echo "Running: npm run wsl-fetch -- ${ARGS[*]}"
+            npm run wsl-fetch -- "${ARGS[@]}"
+          done
+
+      # Resumable: complete files are skipped, so a failed or partial run is
+      # finished by the next one. A failure here must not block committing
+      # the snapshot, hence continue-on-error.
+      - name: Fetch bill texts
+        continue-on-error: true
+        run: |
+          python3 bills/texts/fetch-texts.py --refresh-listing \
+            --only "$TEXTS_BIENNIUM" --no-git --logdir "$RUNNER_TEMP/texts"
 
       - name: Commit snapshot
         run: |
           git config user.name  'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add wsl-api/snapshots
+          git add wsl-api/snapshots bills/texts
           if git diff --cached --quiet; then
             echo 'Nothing changed at all (not even meta.json); skipping commit.'
-          elif git diff --cached --quiet -- ':!wsl-api/snapshots/*/meta.json'; then
+          elif git diff --cached --quiet -- ':!wsl-api/snapshots/*/meta.json' ':!bills/texts/meta.json'; then
             git commit -m "WSL heartbeat $(date -u +%Y-%m-%d): no data changes"
             git push origin HEAD:${{ github.ref_name }}
           else

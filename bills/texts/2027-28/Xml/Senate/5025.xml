@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Bill type="bill" xmlns="http://leg.wa.gov/2012/document"><BillHeading><RequestNumber>S-0222.1</RequestNumber><ShortBillId>SB 5025</ShortBillId><LongBillId>SENATE BILL 5025</LongBillId><Legislature>70th Legislature</Legislature><Session>2027 Regular Session</Session><Sponsors>Senators J. Wilson and Wagoner</Sponsors><BillHistory><PrefiledDate>Prefiled 12/07/26.</PrefiledDate></BillHistory><BriefDescription>Concerning judgments of not guilty by reason of insanity.</BriefDescription></BillHeading>
+
+<BillBody>
+<BillTitle>AN ACT Relating to judgments of not guilty by reason of insanity; and amending RCW 9A.12.010 and 10.77.515.</BillTitle>
+<EnactedClause />
+<BillSection type="amendatory" action="amend">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>1</Value><TextRun>.  </TextRun></BillSectionNumber><SectionCite><TextRun>RCW </TextRun><TitleNumber>9A</TitleNumber><TextRun>.</TextRun><ChapterNumber>12</ChapterNumber><TextRun>.</TextRun><SectionNumber>010</SectionNumber></SectionCite> and 2011 c 336 s 353 are each amended to read as follows:<Caption>Insanity.</Caption></BillSectionHeader>
+<P>To establish the defense of insanity, it must be shown that:</P>
+<P>(1) At the time of the commission of the offense, as a result of mental disease or defect, the mind of the actor was affected to such an extent that:</P>
+<P>(a) He or she was unable to perceive the nature and quality of the act with which he or she is charged; or</P>
+<P>(b) He or she was unable to tell right from wrong with reference to the particular act charged.</P>
+<P>(2) The defense of insanity must be established by <TextRun amendingStyle="strike">a preponderance of the evidence</TextRun> <TextRun amendingStyle="add">clear, cogent, and convincing evidence</TextRun>.</P>
+<History>2011 c 336 s 353; 1975 1st ex.s. c 260 s 9A.12.010.</History>
+</BillSection>
+<BillSection type="amendatory" action="amend">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>2</Value><TextRun>.  </TextRun></BillSectionNumber><SectionCite><TextRun>RCW </TextRun><TitleNumber>10</TitleNumber><TextRun>.</TextRun><ChapterNumber>77</ChapterNumber><TextRun>.</TextRun><SectionNumber>515</SectionNumber></SectionCite> and 1998 c 297 s 37 are each amended to read as follows:<Caption>Motion for acquittal on grounds of insanity<TextRun fontFamily="Times New Roman">—</TextRun>Hearing<TextRun fontFamily="Times New Roman">—</TextRun>Findings.</Caption></BillSectionHeader>
+<P>The defendant may move the court for a judgment of acquittal on the grounds of insanity: PROVIDED, That a defendant so acquitted may not later contest the validity of his or her detention on the grounds that he or she did not commit the acts charged. At the hearing upon the motion the defendant shall have the burden of proving by <TextRun amendingStyle="strike">a preponderance of the evidence</TextRun> <TextRun amendingStyle="add">clear, cogent, and convincing evidence</TextRun> that he or she was insane at the time of the offense or offenses with which he or she is charged. If the court finds that the defendant should be acquitted by reason of insanity, it shall enter specific findings in substantially the same form as set forth in RCW 10.77.510. If the motion is denied, the question may be submitted to the trier of fact in the same manner as other issues of fact.</P>
+<History>1998 c 297 s 37; 1974 ex.s. c 198 s 7; 1973 1st ex.s. c 117 s 8. Formerly RCW 10.77.080.</History>
+<RCWNoteSection>
+<AnnNote><NoteP><TextRun fontWeight="bold">Effective dates<TextRun fontFamily="Times New Roman">—</TextRun>Severability<TextRun fontFamily="Times New Roman">—</TextRun>Intent<TextRun fontFamily="Times New Roman">—</TextRun>1998 c 297:</TextRun> See notes following RCW 71.05.010.</NoteP></AnnNote>
+</RCWNoteSection>
+</BillSection>
+</BillBody>
+</Bill>

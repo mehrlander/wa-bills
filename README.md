@@ -61,8 +61,4 @@ DRS bill tracker page; it loads from `wsl-api/data/` and `bills/content/`.
 
 ## Freshness
 
-The [`WSL fetch` Action](.github/workflows/wsl-fetch.yml) refreshes
-`wsl-api/snapshots/` on a session-aware schedule: daily December through
-April (prefiling plus session), monthly heartbeat otherwise. The heartbeat
-commit doubles as a freshness receipt: the history records "checked the
-API on this date, nothing changed."
+The [`WSL fetch` Action](.github/workflows/wsl-fetch.yml) refreshes [`wsl-api/snapshots/`](wsl-api/snapshots/) and the open biennium's [`bills/texts/`](bills/texts/) (rolling over to the next odd-year biennium on December 1 of the preceding even year). It runs daily December through April and monthly May through November, committing even when nothing changed so git history records each check.

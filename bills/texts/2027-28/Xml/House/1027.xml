@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Bill type="bill" xmlns="http://leg.wa.gov/2012/document"><BillHeading><RequestNumber>H-0077.1</RequestNumber><ShortBillId>HB 1027</ShortBillId><LongBillId>HOUSE BILL 1027</LongBillId><Legislature>70th Legislature</Legislature><Session>2027 Regular Session</Session><Sponsors>Representatives Low and Parshley</Sponsors><BillHistory><PrefiledDate>Prefiled 12/08/26.</PrefiledDate></BillHistory><BriefDescription>Concerning mandatory reporting of suspected animal cruelty.</BriefDescription></BillHeading>
+
+<BillBody>
+<BillTitle>AN ACT Relating to mandatory reporting of suspected animal cruelty; amending RCW 16.52.330; adding a new section to chapter 18.92 RCW; and providing an effective date.</BillTitle>
+<EnactedClause />
+<BillSection type="new" action="addsect">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>1</Value><TextRun>.  </TextRun></BillSectionNumber>A new section is added to <ChapterCite><TextRun>chapter </TextRun><TitleNumber>18</TitleNumber><TextRun>.</TextRun><ChapterNumber>92</ChapterNumber><TextRun> RCW</TextRun></ChapterCite> to read as follows:</BillSectionHeader>
+<P>(1) A veterinarian licensed under this chapter that has reasonable cause to believe that an animal has suffered animal cruelty that is punishable under chapter 16.52 RCW shall report such incident or cause a report to be made to the proper authorities as soon as feasible, no later than 72 hours after the veterinarian has reasonable cause to believe an animal has suffered animal cruelty.</P>
+<P>(2) An initial violation of this section is a misdemeanor. A second or subsequent violation of this section is a gross misdemeanor and constitutes unprofessional conduct under chapter 18.130 RCW.</P>
+</BillSection>
+<BillSection type="amendatory" action="amend">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>2</Value><TextRun>.  </TextRun></BillSectionNumber><SectionCite><TextRun>RCW </TextRun><TitleNumber>16</TitleNumber><TextRun>.</TextRun><ChapterNumber>52</ChapterNumber><TextRun>.</TextRun><SectionNumber>330</SectionNumber></SectionCite> and 2013 c 245 s 1 are each amended to read as follows:<Caption>Veterinarians<TextRun fontFamily="Times New Roman">—</TextRun>Animal cruelty<TextRun fontFamily="Times New Roman">—</TextRun>Liability immunity.</Caption></BillSectionHeader>
+<P>A veterinarian lawfully licensed in this state to practice veterinary medicine, surgery, and dentistry who reports, in good faith and in the normal course of business, a suspected incident of animal cruelty that is punishable under this chapter to the proper authorities is immune from liability in any civil or criminal action brought against such veterinarian for reporting the suspected incident. The immunity provided in this section applies only if the veterinarian receives no <TextRun amendingStyle="add">personal</TextRun> financial benefit from the suspected incident of animal cruelty beyond charges for services rendered prior to the veterinarian making the initial report.</P>
+<History>2013 c 245 s 1.</History>
+</BillSection>
+<BillSection type="new" action="effdate">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>3</Value><TextRun>.  </TextRun></BillSectionNumber><P>This act takes effect July 1, 2028.</P></BillSectionHeader>
+</BillSection>
+</BillBody>
+</Bill>

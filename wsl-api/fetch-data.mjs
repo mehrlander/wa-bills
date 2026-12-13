@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // fetch-data.mjs — fetcher for the WSL snapshot stores.
 //
-// Fetches the six stores the web-tools wsl pages consume, from Node (no
+// Fetches the six stores the web-tools wsl pages consume, plus status and
+// meetings (whole-biennium history and committee agendas), from Node (no
 // CORS), and writes them as JSON under wsl-api/snapshots/<biennium>/.
 // This repo (wa-bills) is the data home; the pages that display the
 // snapshot live in mehrlander/web-tools (pages/wsl-sync/) and fetch it
@@ -213,6 +214,75 @@ await pool(needA, async (n) => {
 });
 writeStore('actions', actions);
 
+// 4. Every bill's status history and every committee meeting's agenda, for
+//    any reader that watches its own set of bills (budget-drs's bill screen
+//    picks the bills it shows from these). Both are whole-biennium reads, so
+//    no per-bill list is needed: the history in one call, the meetings in
+//    one call plus one agenda call per meeting not yet cached.
+//
+//    status.json: { billNumber: [[YYYY-MM-DD, HistoryLine], ...] }, oldest
+//    first, every bill of the biennium (the history.json lines, without the
+//    per-bill fields that repeat). The range opens December 1 of the year
+//    before the biennium, so the prefiling lines are in it.
+//
+//    meetings.json: { agendaId: [YYYY-MM-DDTHH:MM, agency, acronym,
+//    committee long name, cancelled 0|1, [[BillId, HearingType], ...]] },
+//    every meeting in the same range, its agenda's items of this biennium
+//    (none for a work session or another biennium's meeting). A scheduled
+//    hearing is a meeting dated after the fetch. The agendas are cached
+//    across runs, --full included: an agenda is refetched when it is new,
+//    when its meeting is no more than 3 days past or still ahead, and when
+//    the Legislature lists it as revised since the last fetch.
+const y0 = +BIENNIUM.slice(0, 4);
+const BEGIN = `${y0 - 1}-12-01`, END = `${y0 + 1}-12-31`;
+const xml = new XMLParser({
+    ignoreNameSpace: true, parseTagValue: false,
+    isArray: (name) => ['LegislativeStatus', 'CommitteeMeeting', 'Committee', 'CommitteeMeetingItem'].includes(name)
+});
+const WSL = core.BASE;
+const day = (s) => String(s || '').slice(0, 10);
+
+console.log('Status history…');
+const status = {};
+for (const s of xml.parse(await fetchText(`${WSL}/LegislationService.asmx/GetLegislativeStatusChangesByDateRange?biennium=${BIENNIUM}&beginDate=${BEGIN}&endDate=${END}`))
+        .ArrayOfLegislativeStatus?.LegislativeStatus || []) {
+    const n = getBillNumber({ BillId: s.BillId });
+    if (n) (status[n] ||= []).push([day(s.ActionDate), String(s.HistoryLine || '').replace(/\s+/g, ' ').trim()]);
+}
+for (const v of Object.values(status)) v.sort((a, b) => a[0].localeCompare(b[0]));
+writeStore('status', status);
+
+console.log('Committee meetings…');
+const metaPath = path.join(dataDir, 'meta.json');
+const lastFetch = existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, 'utf8')).fetchedAt : null;
+const mPath = path.join(dataDir, 'meetings.json');
+const cached = existsSync(mPath) ? JSON.parse(readFileSync(mPath, 'utf8')) : {};
+const listed = xml.parse(await fetchText(`${WSL}/CommitteeMeetingService.asmx/GetCommitteeMeetings?beginDate=${BEGIN}&endDate=${END}`))
+    .ArrayOfCommitteeMeeting?.CommitteeMeeting || [];
+const revised = new Set();
+if (lastFetch) {
+    const since = new Date(Date.parse(lastFetch) - 864e5).toISOString().slice(0, 10);
+    for (const m of xml.parse(await fetchText(`${WSL}/CommitteeMeetingService.asmx/GetRevisedCommitteeMeetings?changedSinceDate=${since}`))
+            .ArrayOfCommitteeMeeting?.CommitteeMeeting || []) revised.add(String(m.AgendaId));
+}
+const fresh = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10);
+const meetings = {};
+const needM = [];
+for (const m of listed) {
+    const id = String(m.AgendaId), c = (m.Committees?.Committee || [])[0] || {};
+    meetings[id] = [String(m.Date || '').slice(0, 16), m.Agency || c.Agency || '', c.Acronym || '', c.LongName || c.Name || '',
+        String(m.Cancelled) === 'true' ? 1 : 0, cached[id]?.[5] || []];
+    if (!cached[id] || revised.has(id) || day(m.Date) >= fresh) needM.push(id);
+}
+console.log(`  agendas: ${Object.keys(meetings).length - needM.length} cached, fetching ${needM.length}…`);
+await pool(LIMIT ? needM.slice(0, LIMIT) : needM, async (id) => {
+    const items = xml.parse(await fetchText(`${WSL}/CommitteeMeetingService.asmx/GetCommitteeMeetingItems?agendaId=${id}`))
+        .ArrayOfCommitteeMeetingItem?.CommitteeMeetingItem || [];
+    meetings[id][5] = items.filter(i => i.BillId && i.Biennium === BIENNIUM)
+        .map(i => [String(i.BillId), String(i.HearingType || '')]);
+});
+writeStore('meetings', meetings);
+
 writeStore('meta', {
     fetchedAt: new Date().toISOString(),
     biennium: BIENNIUM,
@@ -222,7 +292,9 @@ writeStore('meta', {
         prefiles: prefiles.length,
         rcws: Object.keys(rcws).length,
         history: Object.keys(history).length,
-        actions: Object.keys(actions).length
+        actions: Object.keys(actions).length,
+        status: Object.keys(status).length,
+        meetings: Object.keys(meetings).length
     }
 });
 console.log('Done.');

@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // fetch-data.mjs — fetcher for the WSL snapshot stores.
 //
-// Fetches the six stores the web-tools wsl pages consume, plus status and
-// meetings (whole-biennium history and committee agendas), from Node (no
-// CORS), and writes them as JSON under wsl-api/snapshots/<biennium>/.
+// Fetches the six stores the web-tools wsl pages consume, plus status,
+// meetings (whole-biennium history and committee agendas) and referrals,
+// from Node (no CORS), and writes them as JSON under
+// wsl-api/snapshots/<biennium>/.
 // This repo (wa-bills) is the data home; the pages that display the
 // snapshot live in mehrlander/web-tools (pages/wsl-sync/) and fetch it
 // from here.
@@ -20,6 +21,8 @@
 //   npm run wsl-fetch -- --full        refetch everything, including rcws
 //   node wsl-api/fetch-data.mjs --since 1/1/2025 --biennium 2025-26 --limit 50
 //   node wsl-api/fetch-data.mjs --core <url>   override the wsl-core.js source
+//   node wsl-api/fetch-data.mjs --out <dir>    write <dir>/<biennium>/ instead
+//                                      of wsl-api/snapshots/<biennium>/
 //   node wsl-api/fetch-data.mjs --print-bienniums [--date 2026-12-08]
 //                                      print the biennia to refresh, open first
 //   node wsl-api/fetch-data.mjs --self-check   test the biennium date rule
@@ -107,7 +110,10 @@ const CORE_URL = opt('core',
 
 // Per-biennium output dir, so each biennium archives alongside the others
 // (snapshots/2025-26/, snapshots/2023-24/, …) instead of overwriting.
-const dataDir = path.join(here, 'snapshots', BIENNIUM);
+// --out points the run at a scratch root (e.g. for a test run).
+const dataDir = path.join(path.resolve(opt('out', path.join(here, 'snapshots'))), BIENNIUM);
+const t0 = Date.now();
+let calls = 0;                              // WSL requests this run (reported in meta)
 
 // --- Store I/O ----------------------------------------------------------
 const readStore = (name, empty) => {
@@ -118,10 +124,11 @@ const readStore = (name, empty) => {
 const writeStore = (name, value) => {
     writeFileSync(path.join(dataDir, name + '.json'), JSON.stringify(value));
     const n = Array.isArray(value) ? value.length : Object.keys(value).length;
-    console.log(`  wrote snapshots/${BIENNIUM}/${name}.json (${n} ${Array.isArray(value) ? 'items' : 'keys'})`);
+    console.log(`  wrote ${BIENNIUM}/${name}.json (${n} ${Array.isArray(value) ? 'items' : 'keys'})`);
 };
 
 const fetchText = async (url) => {
+    calls++;
     const r = await fetch(url);
     if (!r.ok) {
         const deny = r.headers.get('x-deny-reason');
@@ -152,9 +159,27 @@ const pool = async (items, worker) => {
 const coreSrc = await fetchText(CORE_URL);
 new Function('gh', coreSrc)({});
 const core = globalThis.wslCore;
-const { URLS, consolidate, getBillNumber } = core;
+const { URLS, BASE, sanitize, consolidate, getBillNumber } = core;
 const { parseLegislationXml, parsePrefilesXml, parseSponsorsXml,
         parseRcwXml, parseHistoryXml, parseActionsXml } = core.makeParsers({ XMLParser, flatten });
+
+// --- Referral and cite-action parsing ----------------------------------
+// wsl-core has no parser for these yet, so they are read here. The parser
+// keeps every value a string: wsl-core's coerces numeric-looking text, which
+// turns a chapter cite such as "43.70" into 43.7.
+const strictXml = new XMLParser({ removeNSPrefix: true, parseTagValue: false, trimValues: true });
+const arr = (x) => x == null ? [] : Array.isArray(x) ? x : [x];
+const listOf = (xmlText, root, item) => arr(strictXml.parse(xmlText)?.[root]?.[item]);
+// The number is the last digits: "E2SHB 1990" is bill 1990, not 2.
+const numberOf = (billId) => String(billId || '').match(/(\d+)\s*$/)?.[1];
+const referralsUrl = (n, b) => `${BASE}/CommitteeActionService.asmx/GetCommitteeReferralsByBill?biennium=${b}&billNumber=${n}`;
+// Each cite with its action as the service gives it (ADD, AMD, REP, ...).
+const citesOf = (xmlText) => listOf(xmlText, 'ArrayOfRcwCiteAffected', 'RcwCiteAffected')
+    .filter(c => c.RcwCite).map(c => ({ cite: c.RcwCite, action: c.Action || null }));
+const byDate = (k) => (a, b) => (Date.parse(a[k]) || 0) - (Date.parse(b[k]) || 0);
+// One sort order for list stores, so an unchanged day writes identical bytes.
+const sortedValues = (store, cmp) => Object.fromEntries(Object.entries(store)
+    .map(([n, list]) => [n, [...list].sort(cmp)]));
 
 mkdirSync(dataDir, { recursive: true });
 
@@ -177,44 +202,23 @@ writeStore('prefiles', prefiles);
 console.log('Sponsors…');
 writeStore('sponsors', parseSponsorsXml(await fetchText(URLS.sponsors(BIENNIUM))));
 
-// 2. RCW cites — per-bill, incremental over existing rcws.json.
+// 2. RCW cites — per-bill, incremental over existing rcws.json. `Cites`
+//    carries each cite with its action ({cite, action}); the other fields are
+//    wsl-core's, unchanged, so readers of `Rcws` see the same shape. A cached
+//    record from before `Cites` existed is refetched once to gain it.
 const allBills = [...legislation, ...prefiles];
 const rcws = readStore('rcws', {});
-let missing = allBills.filter(b => b.BillId && !rcws[b.BillId]);
+let missing = allBills.filter(b => b.BillId && !rcws[b.BillId]?.Cites);
 if (LIMIT) missing = missing.slice(0, LIMIT);
 console.log(`RCW cites: ${Object.keys(rcws).length} cached, fetching ${missing.length} of ${allBills.length} bills…`);
 await pool(missing, async (b) => {
-    const r = parseRcwXml(await fetchText(URLS.rcwFor(encodeURIComponent(b.BillId), BIENNIUM)), b.BillId);
-    if (r) rcws[r.BillId] = r;
+    const text = await fetchText(URLS.rcwFor(encodeURIComponent(b.BillId), BIENNIUM));
+    const r = parseRcwXml(text, b.BillId);
+    if (r) rcws[r.BillId] = { ...r, Cites: citesOf(text) };
 });
 writeStore('rcws', rcws);
 
-// 3. History + actions — only for bills classified pension/adjacent,
-//    mirroring wsl-sync.html's summary mode.
-const relevant = [...new Set(allBills
-    .filter(b => {
-        const r = rcws[b.BillId];
-        return r && (r.isPension === '1' || (r.AdjacentLabels || '') !== '');
-    })
-    .map(getBillNumber).filter(Boolean))];
-
-const history = readStore('history', {});
-const needH = relevant.filter(n => !history[n]);
-console.log(`History: fetching ${needH.length} of ${relevant.length} pension/adjacent bills…`);
-await pool(needH, async (n) => {
-    history[n] = parseHistoryXml(await fetchText(URLS.historyFor(n, BIENNIUM)), n) || [];
-});
-writeStore('history', history);
-
-const actions = readStore('actions', {});
-const needA = relevant.filter(n => !actions[n]);
-console.log(`Actions: fetching ${needA.length} of ${relevant.length} pension/adjacent bills…`);
-await pool(needA, async (n) => {
-    actions[n] = parseActionsXml(await fetchText(URLS.actionsFor(n, BIENNIUM)), n) || [];
-});
-writeStore('actions', actions);
-
-// 4. Every bill's status history and every committee meeting's agenda, for
+// 3. Every bill's status history and every committee meeting's agenda, for
 //    any reader that watches its own set of bills (budget-drs's bill screen
 //    picks the bills it shows from these). Both are whole-biennium reads, so
 //    no per-bill list is needed: the history in one call, the meetings in
@@ -268,6 +272,7 @@ if (lastFetch) {
 const fresh = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10);
 const meetings = {};
 const needM = [];
+const touched = new Set();                  // bills on an agenda refetched this run
 for (const m of listed) {
     const id = String(m.AgendaId), c = (m.Committees?.Committee || [])[0] || {};
     meetings[id] = [String(m.Date || '').slice(0, 16), m.Agency || c.Agency || '', c.Acronym || '', c.LongName || c.Name || '',
@@ -278,10 +283,68 @@ console.log(`  agendas: ${Object.keys(meetings).length - needM.length} cached, f
 await pool(LIMIT ? needM.slice(0, LIMIT) : needM, async (id) => {
     const items = xml.parse(await fetchText(`${WSL}/CommitteeMeetingService.asmx/GetCommitteeMeetingItems?agendaId=${id}`))
         .ArrayOfCommitteeMeetingItem?.CommitteeMeetingItem || [];
+    for (const [b] of meetings[id][5]) touched.add(numberOf(b));
     meetings[id][5] = items.filter(i => i.BillId && i.Biennium === BIENNIUM)
         .map(i => [String(i.BillId), String(i.HearingType || '')]);
+    for (const [b] of meetings[id][5]) touched.add(numberOf(b));
 });
 writeStore('meetings', meetings);
+
+// 4. Committee referrals — per bill, as the owner's ReferralsFresh query
+//    did. GetCommitteeReferralsByCommittee would take about 35 calls, but on
+//    2025-26 it missed about one referral in eight that the per-bill call
+//    returns (second referrals in particular), so it is not used.
+//    Incremental: a bill not fetched yet, or one on an agenda refetched above.
+const billNumbers = [...new Set(allBills.map(getBillNumber).filter(Boolean))];
+const referrals = readStore('referrals', {});
+let needR = billNumbers.filter(n => !referrals[n] || touched.has(n));
+if (LIMIT) needR = needR.slice(0, LIMIT);
+console.log(`Referrals: fetching ${needR.length} of ${billNumbers.length} bills…`);
+await pool(needR, async (n) => {
+    referrals[n] = listOf(await fetchText(referralsUrl(n, BIENNIUM)),
+        'ArrayOfCommitteeReferral', 'CommitteeReferral').map(r => ({
+        BillNumber: n,
+        BillId: r.LegislationInfo?.BillId || null,
+        Committee: r.Committee?.Acronym || null,
+        CommitteeLong: r.Committee?.LongName || null,
+        Agency: r.Committee?.Agency || null,
+        ReferredDate: sanitize(r.ReferredDate)
+    }));
+});
+writeStore('referrals', sortedValues(referrals,
+    (a, b) => byDate('ReferredDate')(a, b) || String(a.BillId).localeCompare(b.BillId) || String(a.Committee).localeCompare(b.Committee)));
+
+// 5. History — only for bills classified pension/adjacent, mirroring
+//    wsl-sync.html's summary mode. Actions — for those bills and for every
+//    bill with an executive session on a meetings.json agenda (the bills that
+//    can have an executive action at all).
+const relevant = [...new Set(allBills
+    .filter(b => {
+        const r = rcws[b.BillId];
+        return r && (r.isPension === '1' || (r.AdjacentLabels || '') !== '');
+    })
+    .map(getBillNumber).filter(Boolean))];
+
+const history = readStore('history', {});
+const needH = relevant.filter(n => !history[n]);
+console.log(`History: fetching ${needH.length} of ${relevant.length} pension/adjacent bills…`);
+await pool(needH, async (n) => {
+    history[n] = parseHistoryXml(await fetchText(URLS.historyFor(n, BIENNIUM)), n) || [];
+});
+writeStore('history', history);
+
+const executive = [...new Set(Object.values(meetings).flatMap(m => m[5])
+    .filter(([, type]) => type === 'Executive').map(([b]) => numberOf(b)).filter(Boolean))];
+const actionBills = [...new Set([...relevant, ...executive])];
+const actions = readStore('actions', {});
+// Incremental: a bill not yet fetched, or one on an agenda refetched above.
+const needA = actionBills.filter(n => !actions[n] || touched.has(n));
+console.log(`Actions: fetching ${needA.length} of ${actionBills.length} bills ` +
+    `(${relevant.length} pension/adjacent, ${executive.length} with an executive session)…`);
+await pool(needA, async (n) => {
+    actions[n] = parseActionsXml(await fetchText(URLS.actionsFor(n, BIENNIUM)), n) || [];
+});
+writeStore('actions', actions);
 
 writeStore('meta', {
     fetchedAt: new Date().toISOString(),
@@ -294,7 +357,10 @@ writeStore('meta', {
         history: Object.keys(history).length,
         actions: Object.keys(actions).length,
         status: Object.keys(status).length,
-        meetings: Object.keys(meetings).length
-    }
+        meetings: Object.keys(meetings).length,
+        referrals: Object.keys(referrals).length
+    },
+    calls,
+    seconds: Math.round((Date.now() - t0) / 1000)
 });
-console.log('Done.');
+console.log(`Done: ${calls} WSL calls in ${Math.round((Date.now() - t0) / 1000)} s.`);

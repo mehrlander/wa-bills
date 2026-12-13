@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Bill type="bill" xmlns="http://leg.wa.gov/2012/document"><BillHeading><RequestNumber>S-0191.2</RequestNumber><ShortBillId>SB 5084</ShortBillId><LongBillId>SENATE BILL 5084</LongBillId><Legislature>70th Legislature</Legislature><Session>2027 Regular Session</Session><Sponsors>Senator Dufault</Sponsors><BillHistory><PrefiledDate>Prefiled 12/11/26.</PrefiledDate></BillHistory><BriefDescription>Reopening the census at the Yakima Valley school.</BriefDescription></BillHeading>
+
+<BillBody>
+<BillTitle>AN ACT Relating to reopening the census at the Yakima Valley school to expand services for developmentally disabled individuals and their families in Washington state using existing available space at the school; amending RCW 71A.20.020; creating a new section; and repealing RCW 71A.20.180.</BillTitle>
+<EnactedClause />
+<BillSection type="new">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>1</Value><TextRun>.  </TextRun></BillSectionNumber><P>Residential habilitation centers like the Yakima Valley School, Rainier school, Lakeland Village, and Fircrest school provide services to some of our state's most vulnerable individuals and their families. Washington state, like much of our country, has a mental and behavioral health care crisis that is causing increased rates of homelessness and substance abuse. Existing resident and respite care residential habilitation centers in our state that are both well run and well respected by the individuals, families, and communities they serve are being underutilized. Opening these facilities to new residents will provide immediate and effective relief to dozens of developmentally disabled individuals and their families who have no other viable and cost reasonable options for care.</P></BillSectionHeader>
+</BillSection>
+<BillSection type="amendatory" action="amend">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>2</Value><TextRun>.  </TextRun></BillSectionNumber><SectionCite><TextRun>RCW </TextRun><TitleNumber>71A</TitleNumber><TextRun>.</TextRun><ChapterNumber>20</ChapterNumber><TextRun>.</TextRun><SectionNumber>020</SectionNumber></SectionCite> and 2025 c 410 s 1 are each amended to read as follows:<Caption>Residential habilitation centers.</Caption></BillSectionHeader>
+<P>(1) Except as provided in <TextRun amendingStyle="strike">subsections (2) and (3)</TextRun> <TextRun amendingStyle="add">subsection (2)</TextRun> of this section, the following residential habilitation centers are permanently established to provide services to persons with developmental disabilities: Lakeland Village, located at Medical Lake, Spokane county; Rainier school, located at Buckley, Pierce county; Yakima Valley school, located at Selah, Yakima county; and Fircrest school, located at Seattle, King county.</P>
+<P>(2) <TextRun amendingStyle="strikemarkleft">The Yakima Valley school, located at Selah, Yakima county, shall cease to operate as a residential habilitation center when the conditions in RCW 71A.20.180(1)(a) are met.</TextRun></P>
+<P><TextRun amendingStyle="strikemarkright">(3)</TextRun> The Rainier school, located at Buckley, Pierce county shall cease to operate as a residential habilitation center when the conditions in RCW 71A.20.191(5) are met.</P>
+<History>2025 c 410 s 1; 2011 1st sp.s. c 30 s 5; 1994 c 215 s 1; 1988 c 176 s 702.</History>
+<RCWNoteSection>
+<AnnNote><NoteP><TextRun fontWeight="bold">Findings<TextRun fontFamily="Times New Roman">—</TextRun>Intent<TextRun fontFamily="Times New Roman">—</TextRun>Conflict with federal requirements<TextRun fontFamily="Times New Roman">—</TextRun>2011 1st sp.s. c 30:</TextRun> See notes following RCW 71A.20.010.</NoteP></AnnNote>
+<AnnNote><NoteP><TextRun fontWeight="bold">Effective date<TextRun fontFamily="Times New Roman">—</TextRun>1994 c 215:</TextRun> "This act is necessary for the immediate preservation of the public peace, health, or safety, or support of the state government and its existing public institutions, and shall take effect immediately [April 1, 1994]." [1994 c 215 s 3.]</NoteP></AnnNote>
+</RCWNoteSection>
+</BillSection>
+<BillSection type="new" action="repeal">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>3</Value><TextRun>.  </TextRun></BillSectionNumber><P><SectionCite><TextRun>RCW </TextRun><TitleNumber>71A</TitleNumber><TextRun>.</TextRun><ChapterNumber>20</ChapterNumber><TextRun>.</TextRun><SectionNumber>180</SectionNumber></SectionCite> (Closure of Yakima Valley school<TextRun fontFamily="Times New Roman">—</TextRun>Department duties<TextRun fontFamily="Times New Roman">—</TextRun>Continuation of services) and 2017 3rd sp.s. c 19 s 1 &amp; 2011 1st sp.s. c 30 s 6 are each repealed.</P></BillSectionHeader>
+</BillSection>
+</BillBody>
+</Bill>

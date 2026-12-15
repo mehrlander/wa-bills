@@ -2,8 +2,8 @@
 // fetch-data.mjs — fetcher for the WSL snapshot stores.
 //
 // Fetches the six stores the web-tools wsl pages consume, plus status,
-// meetings (whole-biennium history and committee agendas) and referrals,
-// from Node (no CORS), and writes them as JSON under
+// meetings, agendas (whole-biennium history and committee agendas) and
+// referrals, from Node (no CORS), and writes them as JSON under
 // wsl-api/snapshots/<biennium>/.
 // This repo (wa-bills) is the data home; the pages that display the
 // snapshot live in mehrlander/web-tools (pages/wsl-sync/) and fetch it
@@ -231,14 +231,31 @@ writeStore('rcws', rcws);
 //
 //    meetings.json: { agendaId: [YYYY-MM-DDTHH:MM, agency, acronym,
 //    committee long name, cancelled 0|1, [[BillId, HearingType], ...]] },
-//    every meeting in the same range, its agenda's items of this biennium
-//    (none for a work session or another biennium's meeting). A scheduled
-//    hearing is a meeting dated after the fetch. The agendas are cached
-//    across runs, --full included: an agenda is refetched when it is new,
-//    when its meeting is no more than 3 days past or still ahead, and when
-//    the Legislature lists it as revised since the last fetch.
+//    every meeting from June 1 of the year before the biennium (so the
+//    interim's meetings are in it) to the end of the status range, its
+//    agenda's bill items of this biennium (none for a work session or
+//    another biennium's meeting). A scheduled hearing is a meeting dated
+//    after the fetch. The agendaId is the id in the agenda's address,
+//    https://app.leg.wa.gov/committeeschedules/Home/Agenda/<agendaId>.
+//
+//    agendas.json: { agendaId: { room, building, committees: [[agency,
+//    acronym, long name], ...], items: [[SortOrderString, HearingType,
+//    BillId or '', ItemDescription], ...] } }, the same meetings, each with
+//    its place, every committee the meeting lists (meetings.json keeps the
+//    first) and every agenda item in the service's order, work sessions and
+//    other biennia's bills included. SortOrderString is the item's label
+//    within its hearing type ("1", "2", "a"); the order of the list is the
+//    agenda's own. It sits beside meetings.json rather than in
+//    it so that readers unpacking meetings.json's six elements (budget-drs's
+//    session/tools/screen-bills.py) keep working.
+//
+//    The agendas are cached across runs, --full included: an agenda is
+//    refetched when it is new or missing from agendas.json, when its meeting
+//    is no more than 3 days past or still ahead, and when the Legislature
+//    lists it as revised since the last fetch.
 const y0 = +BIENNIUM.slice(0, 4);
 const BEGIN = `${y0 - 1}-12-01`, END = `${y0 + 1}-12-31`;
+const MEET_BEGIN = `${y0 - 1}-06-01`;
 const xml = new XMLParser({
     ignoreNameSpace: true, parseTagValue: false,
     isArray: (name) => ['LegislativeStatus', 'CommitteeMeeting', 'Committee', 'CommitteeMeetingItem'].includes(name)
@@ -261,7 +278,9 @@ const metaPath = path.join(dataDir, 'meta.json');
 const lastFetch = existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, 'utf8')).fetchedAt : null;
 const mPath = path.join(dataDir, 'meetings.json');
 const cached = existsSync(mPath) ? JSON.parse(readFileSync(mPath, 'utf8')) : {};
-const listed = xml.parse(await fetchText(`${WSL}/CommitteeMeetingService.asmx/GetCommitteeMeetings?beginDate=${BEGIN}&endDate=${END}`))
+const aPath = path.join(dataDir, 'agendas.json');
+const cachedA = existsSync(aPath) ? JSON.parse(readFileSync(aPath, 'utf8')) : {};
+const listed = xml.parse(await fetchText(`${WSL}/CommitteeMeetingService.asmx/GetCommitteeMeetings?beginDate=${MEET_BEGIN}&endDate=${END}`))
     .ArrayOfCommitteeMeeting?.CommitteeMeeting || [];
 const revised = new Set();
 if (lastFetch) {
@@ -270,14 +289,18 @@ if (lastFetch) {
             .ArrayOfCommitteeMeeting?.CommitteeMeeting || []) revised.add(String(m.AgendaId));
 }
 const fresh = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10);
-const meetings = {};
-const needM = [];
+const meetings = {}, agendas = {};
+const needM = [], got = new Set();      // got: agendas fetched this run
+const text = (v) => String(v ?? '').replace(/\s+/g, ' ').trim();
 const touched = new Set();                  // bills on an agenda refetched this run
 for (const m of listed) {
     const id = String(m.AgendaId), c = (m.Committees?.Committee || [])[0] || {};
     meetings[id] = [String(m.Date || '').slice(0, 16), m.Agency || c.Agency || '', c.Acronym || '', c.LongName || c.Name || '',
         String(m.Cancelled) === 'true' ? 1 : 0, cached[id]?.[5] || []];
-    if (!cached[id] || revised.has(id) || day(m.Date) >= fresh) needM.push(id);
+    agendas[id] = { room: text(m.Room), building: text(m.Building),
+        committees: (m.Committees?.Committee || []).map(k => [k.Agency || '', k.Acronym || '', k.LongName || k.Name || '']),
+        items: cachedA[id]?.items || [] };
+    if (!cached[id] || !cachedA[id] || revised.has(id) || day(m.Date) >= fresh) needM.push(id);
 }
 console.log(`  agendas: ${Object.keys(meetings).length - needM.length} cached, fetching ${needM.length}…`);
 await pool(LIMIT ? needM.slice(0, LIMIT) : needM, async (id) => {
@@ -287,8 +310,14 @@ await pool(LIMIT ? needM.slice(0, LIMIT) : needM, async (id) => {
     meetings[id][5] = items.filter(i => i.BillId && i.Biennium === BIENNIUM)
         .map(i => [String(i.BillId), String(i.HearingType || '')]);
     for (const [b] of meetings[id][5]) touched.add(numberOf(b));
+    agendas[id].items = items.map(i => [text(i.SortOrderString ?? i.Order), String(i.HearingType || ''), text(i.BillId), text(i.ItemDescription)]);
+    got.add(id);
 });
+// An agenda neither cached nor fetched (a --limit run) stays out of
+// agendas.json, so the next run still sees it as missing.
+for (const id of Object.keys(agendas)) if (!cachedA[id] && !got.has(id)) delete agendas[id];
 writeStore('meetings', meetings);
+writeStore('agendas', agendas);
 
 // 4. Committee referrals — per bill, as the owner's ReferralsFresh query
 //    did. GetCommitteeReferralsByCommittee would take about 35 calls, but on

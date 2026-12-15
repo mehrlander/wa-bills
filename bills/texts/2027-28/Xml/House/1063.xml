@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Bill type="bill" xmlns="http://leg.wa.gov/2012/document"><BillHeading><RequestNumber>H-0245.1</RequestNumber><ShortBillId>HB 1063</ShortBillId><LongBillId>HOUSE BILL 1063</LongBillId><Legislature>70th Legislature</Legislature><Session>2027 Regular Session</Session><Sponsors>Representative Walsh</Sponsors><BillHistory><PrefiledDate>Prefiled 12/14/26.</PrefiledDate></BillHistory><BriefDescription>Concerning attorneys' fees.</BriefDescription></BillHeading>
+
+<BillBody>
+<BillTitle>AN ACT Relating to attorneys' fees; adding a new section to chapter 2.44 RCW; and creating new sections.</BillTitle>
+<EnactedClause />
+<BillSection type="new" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>1</Value><TextRun>.  </TextRun></BillSectionNumber><P>The legislature recognizes that Washington's state laws related to the adjudication of lawsuits seeking civil damages under tort claims have created a situation in which such lawsuits have become a threat to the economy of the state and to the fair and equitable administration of justice. Some type of tort reform is necessary. This bill regulates attorneys' fees in tort claims in a manner used by several other states. Doing this, it is the legislature's intent to limit the cost of civil damages and direct more of those moneys toward the parties that have been harmed.</P></BillSectionHeader>
+</BillSection>
+<BillSection type="new" action="addsect" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>2</Value><TextRun>.  </TextRun></BillSectionNumber>A new section is added to <ChapterCite><TextRun>chapter </TextRun><TitleNumber>2</TitleNumber><TextRun>.</TextRun><ChapterNumber>44</ChapterNumber><TextRun> RCW</TextRun></ChapterCite> to read as follows:</BillSectionHeader>
+<P>(1) Whenever an agreement between an attorney and client provides for the attorney's compensation to be based on a percentage of the total amount awarded to the client pursuant to a settlement agreement or legal judgment, the percentage may not exceed the following maximum:</P>
+<P>(a) 20 percent of the total obtained pursuant to a settlement agreement; or</P>
+<P>(b) 25 percent of the total obtained pursuant to a legal judgment.</P>
+<P>(2) An agreement between an attorney and client with terms inconsistent with this section is void and unenforceable to the extent of the inconsistency.</P>
+</BillSection>
+<BillSection type="new" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>3</Value><TextRun>.  </TextRun></BillSectionNumber><P>This act applies prospectively only and not retroactively. It applies only to agreements that take effect on or after the effective date of this section.</P></BillSectionHeader>
+</BillSection>
+</BillBody>
+</Bill>

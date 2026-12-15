@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Bill type="bill" xmlns="http://leg.wa.gov/2012/document"><BillHeading><RequestNumber>Z-0085.2</RequestNumber><ShortBillId>HB 1057</ShortBillId><LongBillId>HOUSE BILL 1057</LongBillId><Legislature>70th Legislature</Legislature><Session>2027 Regular Session</Session><Sponsors>Representatives Willoughby, Abell, Zahn, Orcutt, Berg, A., and Ramel; by request of Department of Revenue</Sponsors><BillHistory><PrefiledDate>Prefiled 12/14/26.</PrefiledDate></BillHistory><BriefDescription>Allowing for the waiver of business licensing delinquency fees for licensees affected by a declared state of emergency.</BriefDescription></BillHeading>
+
+<BillBody>
+<BillTitle>AN ACT Relating to allowing for the waiver of business licensing delinquency fees for licensees affected by a declared state of emergency; amending RCW 19.02.085; and creating a new section.</BillTitle>
+<EnactedClause />
+<BillSection type="amendatory" action="amend">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>1</Value><TextRun>.  </TextRun></BillSectionNumber><SectionCite><TextRun>RCW </TextRun><TitleNumber>19</TitleNumber><TextRun>.</TextRun><ChapterNumber>02</ChapterNumber><TextRun>.</TextRun><SectionNumber>085</SectionNumber></SectionCite> and 2023 c 258 s 1 are each amended to read as follows:<Caption>Licensing fees<TextRun fontFamily="Times New Roman">—</TextRun>Business license delinquency fee<TextRun fontFamily="Times New Roman">—</TextRun>Rate<TextRun fontFamily="Times New Roman">—</TextRun>Disposition.</Caption></BillSectionHeader>
+<P>(1) To encourage timely renewal by applicants, a business license delinquency fee is imposed on licensees who fail to renew by the business license expiration date. The business license delinquency fee must be the lesser of $150 or 50 percent of a base comprised of the licensee's renewal fee minus corporate licensing taxes, corporation annual report fee, and any interest fees or penalties charged for late taxes or corporate renewals. The business license delinquency fee must be added to the renewal fee and paid by the licensee before a business license is renewed. The delinquency fee must be deposited in the business license account.</P>
+<P>(2) The department must waive or cancel the business license delinquency fee imposed in subsection (1) of this section only if:</P>
+<P>(a) The department determines that the licensee failed to renew a license by the business license expiration date due to an undisputable error or failure by the department; or</P>
+<P>(b) The licensee requests the waiver and has timely renewed all business licenses and paid the applicable business license fees for a period of 24 months immediately preceding the period covered by the renewal application for which the waiver is being requested.</P>
+<P>(c) For purposes of this subsection, an error or failure is undisputable if the department is satisfied, beyond any doubt, that the error or failure occurred.</P>
+<P><TextRun amendingStyle="add">(3) The department, at the request of any licensee, may waive the business license delinquency fee imposed in subsection (1) of this section if it determines that the licensee was affected by a state of emergency declared under RCW 43.06.010(12) and that emergency caused the delinquent payment of the fee.</TextRun></P>
+<History>2023 c 258 s 1; 2020 c 139 s 3; 2013 c 144 s 22; 1992 c 107 s 5; 1989 c 170 s 1; 1982 c 182 s 9.</History>
+<RCWNoteSection>
+<AnnNote><NoteP><TextRun fontWeight="bold">Effective dates<TextRun fontFamily="Times New Roman">—</TextRun>1992 c 107:</TextRun> See note following RCW 19.02.020.</NoteP></AnnNote>
+</RCWNoteSection>
+</BillSection>
+<BillSection type="new">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>2</Value><TextRun>.  </TextRun></BillSectionNumber><P>This act applies prospectively only and not retroactively. It applies only to business licenses renewed after the effective date of this section.</P></BillSectionHeader>
+</BillSection>
+</BillBody>
+</Bill>

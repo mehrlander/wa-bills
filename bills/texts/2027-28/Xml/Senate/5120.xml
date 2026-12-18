@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Bill type="bill" xmlns="http://leg.wa.gov/2012/document"><BillHeading><RequestNumber>S-0394.2</RequestNumber><ShortBillId>SB 5120</ShortBillId><LongBillId>SENATE BILL 5120</LongBillId><Legislature>70th Legislature</Legislature><Session>2027 Regular Session</Session><Sponsors>Senator Orwall</Sponsors><BillHistory><PrefiledDate>Prefiled 12/17/26.</PrefiledDate></BillHistory><BriefDescription>Concerning the use of artificial intelligence to respond to 911 and 988 calls.</BriefDescription></BillHeading>
+
+<BillBody>
+<BillTitle>AN ACT Relating to the use of artificial intelligence to respond to 911 and 988 calls; amending RCW 38.60.020; adding a new section to chapter 38.52 RCW; and adding a new section to chapter 71.24 RCW.</BillTitle>
+<EnactedClause />
+<BillSection type="new" action="addsect">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>1</Value><TextRun>.  </TextRun></BillSectionNumber>A new section is added to <ChapterCite><TextRun>chapter </TextRun><TitleNumber>38</TitleNumber><TextRun>.</TextRun><ChapterNumber>52</ChapterNumber><TextRun> RCW</TextRun></ChapterCite> to read as follows:</BillSectionHeader>
+<P>(1) All 911 calls received by a public safety answering point must be initially answered by a public safety telecommunicator.</P>
+<P>(2) All nonemergency public safety calls received by a public safety answering point must provide the caller with the option to speak directly with a public safety telecommunicator.</P>
+<P>(3) Artificial intelligence may not be used by a public safety answering point to:</P>
+<P>(a) Replace a public safety telecommunicator; or</P>
+<P>(b) Assess, triage, or determine the disposition of a call received by the public safety answering point.</P>
+<P>(4) Artificial intelligence may be used by a public safety answering point to assist a public safety telecommunicator with tasks including, but not limited to, the following:</P>
+<P>(a) Translating the call if the caller does not speak the same language as the public safety telecommunicator;</P>
+<P>(b) Transcribing the call;</P>
+<P>(c) Identifying relevant information;</P>
+<P>(d) Providing recommended questions to ask the caller;</P>
+<P>(e) Locating appropriate resources; and</P>
+<P>(f) Training exercises.</P>
+<P>(5) A public safety telecommunicator using artificial intelligence as described in subsection (4) of this section retains responsibility for decisions related to the assessment, triage, or disposition of a 911 or nonemergency public safety call.</P>
+<P>(6) A public safety answering point that uses artificial intelligence must clearly disclose the use of artificial intelligence on all public-facing materials, including on the organization's website if applicable.</P>
+<P>(7) The department may adopt rules to implement this section.</P>
+<P>(8) For the purposes of this section:</P>
+<P>(a) "Artificial intelligence" has the same meaning as in RCW 19.435.010.</P>
+<P>(b) "Nonemergency public safety call" means a call placed by a member of the public to a publicly published nonemergency telephone number of a public safety answering point for the purpose of reporting a crime or other safety issue that does not pose an immediate threat to life or property.</P>
+<P>(c) "Public safety telecommunicator" has the same meaning as in RCW 38.60.020.</P>
+</BillSection>
+<BillSection type="amendatory" action="amend">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>2</Value><TextRun>.  </TextRun></BillSectionNumber><SectionCite><TextRun>RCW </TextRun><TitleNumber>38</TitleNumber><TextRun>.</TextRun><ChapterNumber>60</ChapterNumber><TextRun>.</TextRun><SectionNumber>020</SectionNumber></SectionCite> and 2022 c 286 s 2 are each amended to read as follows:<Caption>Definitions.</Caption></BillSectionHeader>
+<P>The definitions in this section apply throughout this chapter unless the context clearly requires otherwise.</P>
+<P>(1) "Certification board" means the voluntary public safety telecommunicator certification board.</P>
+<P>(2) "Public safety answering point" includes primary public safety answering points that receive 911 calls directly from the public and secondary public safety answering points that receive 911 calls only on a transfer or relay basis from the primary public safety answering point.</P>
+<P>(3) "Public safety telecommunicator" means a <TextRun amendingStyle="add">human person</TextRun> first responder working in a primary public safety answering point, regardless of title, who has successfully completed the training, certification, or recertification standards established in the state of Washington. This includes an employee of the state, a local public agency, or an independent governmental agency whose primary responsibility is to receive, process, transmit, or dispatch 911 emergency and nonemergency calls for law enforcement, fire, emergency medical, and other public safety services by telephone, radio, or other communication devices and includes an individual who promoted from this position and supervises individuals who perform these functions.</P>
+<P>(4) "State-approved training program" means a public safety telecommunicator certified training program approved by the certification board to meet the requirements of a state-approved public safety telecommunicator training, certification, and recertification standards. For community colleges, vocational-technical institutes, skill centers, and secondary schools as described in chapter 28B.50 RCW, public safety telecommunicator certified training programs shall be approved by the certification board in cooperation with the board for community and technical colleges or the superintendent of public instruction.</P>
+<History>2022 c 286 s 2.</History>
+</BillSection>
+<BillSection type="new" action="addsect">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>3</Value><TextRun>.  </TextRun></BillSectionNumber>A new section is added to <ChapterCite><TextRun>chapter </TextRun><TitleNumber>71</TitleNumber><TextRun>.</TextRun><ChapterNumber>24</ChapterNumber><TextRun> RCW</TextRun></ChapterCite> to read as follows:</BillSectionHeader>
+<P>(1) All 988 calls received by a 988 contact hub must be answered by a human 988 contact hub staff member.</P>
+<P>(2) Artificial intelligence may not be used by a 988 contact hub to:</P>
+<P>(a) Replace a human 988 contact hub staff member; or</P>
+<P>(b) Assess, triage, or determine the disposition of a 988 call.</P>
+<P>(3) Artificial intelligence may be used by a 988 contact hub to assist a human 988 contact hub staff member with tasks including, but not limited to, the following:</P>
+<P>(a) Translating the call if the caller does not speak the same language as the human 988 contact hub staff member;</P>
+<P>(b) Transcribing the call;</P>
+<P>(c) Identifying relevant information;</P>
+<P>(d) Providing recommended questions to ask the caller;</P>
+<P>(e) Locating appropriate resources; and</P>
+<P>(f) Training exercises.</P>
+<P>(4) A human 988 contact hub staff member using artificial intelligence as described in subsection (3) of this section retains responsibility for decisions related to the assessment, triage, or disposition of a 988 call.</P>
+<P>(5) The department may adopt rules to implement this section.</P>
+<P>(6) For the purposes of this section, "artificial intelligence" has the same meaning as in RCW 19.435.010.</P>
+</BillSection>
+</BillBody>
+</Bill>

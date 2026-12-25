@@ -36,3 +36,7 @@ undated copy that claims neither is not.
 - 2026-08-08: filed when the tracker was stood up. The stale skill name in the
   same file (`web-tools-conventions`, retired) was fixed in the standup commit
   rather than filed, since it had no decision attached.
+- 2026-12-25: Checked in the Legislation standing session. SURFACING.md became
+  docs/CONVERSATION.md; CONVENTIONS.md and TRACKER.md are retired. No shared document
+  covers handoff prompts any more, so the local section stays. The wording change to
+  CLAUDE.md and README.md waits for the owner's approval.

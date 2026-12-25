@@ -1,7 +1,7 @@
 ---
 id: publish-bill-status-table-h4vq2n
 title: Publish the bill-status table here, where two other stores are asking for it
-status: backlog
+status: done
 opened: 2026-08-08
 size: M
 ---
@@ -46,3 +46,9 @@ fn-data fetches the result, which is cheaper than a second implementation.
 ## Progress log
 - 2026-08-08: filed when the tracker was stood up. Both consumers were found in
   their own trackers rather than here, which is the reason this repo needed one.
+- 2026-12-25: Done in the Legislation standing session. `wsl-api/bill-status/` holds the
+  table (69,057 measures, 1991-92 to 2027-28), its builder with a `--check` mode, and
+  `residue.csv`, which names 100 absent or ambiguous cases (wa-bills#55). The daily fetch
+  refreshes it (wa-bills#56). fn-data's outcomes table now derives from it (fn-data#34); 31
+  of its 30,045 rows changed. Join on biennium, chamber, number and legType: number alone
+  is unsafe, since initiatives share numbers with bills.

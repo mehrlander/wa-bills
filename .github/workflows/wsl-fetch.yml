@@ -105,11 +105,19 @@ jobs:
           python3 bills/texts/fetch-texts.py --refresh-listing \
             --only "$TEXTS_BIENNIUM" --no-git --logdir "$RUNNER_TEMP/texts"
 
+      # Rebuild the table of what became of each bill from the new snapshot.
+      # On a failure the committed table is restored, so a partly written one
+      # is never committed, and the snapshot still goes in.
+      - name: Refresh the bill-status table
+        continue-on-error: true
+        run: |
+          python3 wsl-api/bill-status/build.py || { git checkout -- wsl-api/bill-status; exit 1; }
+
       - name: Commit snapshot
         run: |
           git config user.name  'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add wsl-api/snapshots bills/texts
+          git add wsl-api/snapshots wsl-api/bill-status bills/texts
           if git diff --cached --quiet; then
             echo 'Nothing changed at all (not even meta.json); skipping commit.'
           elif git diff --cached --quiet -- ':!wsl-api/snapshots/*/meta.json' ':!bills/texts/meta.json'; then

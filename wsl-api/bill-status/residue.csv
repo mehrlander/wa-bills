@@ -11,6 +11,7 @@ biennium,chamber,number,legType,reason,detail
 1995-96,,,,chapter carried by no measure,Laws of 1995: 1
 1995-96,H,1010,B,"law, no chapter recorded",ESHB 1010: Veto override; Passed these sections notwithstanding the Governor's veto.
 1995-96,H,1110,B,"law, no chapter recorded","SHB 1110: Veto override; On motion, Governor's veto overridden; yeas, 68; nays 25, absent, 5."
+1995-96,H,2447,B,last action outside the biennium,1997-02-03: Gov vetoed
 1997-98,,,,chapter carried by no measure,Laws of 1997: 1
 1997-98,H,2447,B,no record for the number,2447
 1997-98,H,3139,B,no record for the number,3139 to 3899
@@ -27,6 +28,7 @@ biennium,chamber,number,legType,reason,detail
 2003-04,,,,chapter carried by no measure,Laws of 2003 E1: 1
 2003-04,,,,chapter carried by no measure,Laws of 2003: 1 2
 2003-04,,,,chapter carried by no measure,Laws of 2004: 1
+2003-04,H,297,I,last action outside the biennium,2005-01-15: H TechEnCom
 2003-04,S,5240,B,"law, no chapter recorded","SSB 5240: Veto override; On motion, Governor's veto overridden;  yeas, 49; nays, 0; absent, 0; excused, 0."
 2005-06,,,,chapter carried by no measure,Laws of 2005: 1 2
 2005-06,,,,chapter carried by no measure,Laws of 2006: 1 2
@@ -56,13 +58,18 @@ biennium,chamber,number,legType,reason,detail
 2015-16,H,1976,B,active versions disagree,HB 1976: H Gen Govt & Info; SHB 1976: H Gen Govt & Inf
 2015-16,H,2255,B,no record for the number,2255
 2015-16,H,2701,B,active versions disagree,HB 2701: H Gen Govt & Info; SHB 2701: H Gen Govt & Inf
-2017-18,,,,chapter carried by no measure,Laws of 2017: 1 2 3 4 117
+2017-18,,,,chapter carried by no measure,Laws of 2017: 1 2 3 4
+2017-18,S,5000,B,last action outside the biennium,2019-01-11: S LAWw/o Rec
 2019-20,,,,chapter carried by no measure,Laws of 2019: 1 2 3 5
 2019-20,,,,chapter carried by no measure,Laws of 2020: 1
 2019-20,H,1000,I,number shared with a bill,"join on legType too, not on number alone"
 2019-20,S,1000,I,number shared with a bill,"join on legType too, not on number alone"
+2019-20,H,4685,R,last action outside the biennium,2024-02-26: H Adopted
+2019-20,S,6027,B,last action outside the biennium,2021-04-29: C 148 L 21
 2021-22,,,,chapter carried by no measure,Laws of 2021: 1
 2021-22,H,1792,B,active versions disagree,HB 1792: H 3rd Reading; SHB 1792: H Rules/RET
+2021-22,S,5017,B,last action outside the biennium,2023-04-12: C 4 L 23
+2021-22,S,5810,B,last action outside the biennium,2023-04-12: C 3 L 23
 2023-24,,,,chapter carried by no measure,Laws of 2023: 1
 2023-24,H,1193,B,no record for the number,1193
 2023-24,H,2081,I,number shared with a bill,"join on legType too, not on number alone"
@@ -78,6 +85,7 @@ biennium,chamber,number,legType,reason,detail
 2023-24,H,2124,I,number shared with a bill,"join on legType too, not on number alone"
 2023-24,S,2124,I,number shared with a bill,"join on legType too, not on number alone"
 2023-24,H,2379,B,no record for the number,2379
+2023-24,S,5781,B,last action outside the biennium,2025-02-28: S Health & Long T
 2025-26,,,,chapter carried by no measure,Laws of 2025: 1 2
 2025-26,H,1217,B,service returned a version twice,HB 1217: H 2nd Reading | H not subst
 2025-26,H,1688,B,service returned a version twice,ESHB 1688: C 67 L 25 | H 2nd Reading

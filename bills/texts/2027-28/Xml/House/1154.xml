@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Bill type="bill" xmlns="http://leg.wa.gov/2012/document"><BillHeading><RequestNumber>H-0103.2</RequestNumber><ShortBillId>HB 1154</ShortBillId><LongBillId>HOUSE BILL 1154</LongBillId><Legislature>70th Legislature</Legislature><Session>2027 Regular Session</Session><Sponsors>Representative Goodman</Sponsors><BillHistory><PrefiledDate>Prefiled 12/24/26.</PrefiledDate></BillHistory><BriefDescription>Concerning law enforcement use of investigative tools relating to recovered firearms.</BriefDescription></BillHeading>
+
+<BillBody>
+<BillTitle>AN ACT Relating to law enforcement use of investigative tools relating to recovered firearms; and adding a new section to chapter 9.41 RCW.</BillTitle>
+<EnactedClause />
+<BillSection type="new" action="addsect" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>1</Value><TextRun>.  </TextRun></BillSectionNumber>A new section is added to <ChapterCite><TextRun>chapter </TextRun><TitleNumber>9</TitleNumber><TextRun>.</TextRun><ChapterNumber>41</ChapterNumber><TextRun> RCW</TextRun></ChapterCite> to read as follows:</BillSectionHeader>
+<P>(1) For the purposes of this section, the following definitions apply:</P>
+<P>(a) "eTrace" means the internet-based platform hosted by the bureau of alcohol, tobacco, firearms, and explosives that can establish the identity of a firearm's first purchaser, where the firearm was purchased, and when the firearm was purchased.</P>
+<P>(b) "Law enforcement agency" means a general authority Washington law enforcement agency as defined in RCW 10.93.020.</P>
+<P>(c) "Recovered firearm" means a serialized firearm or serialized frame or receiver that is seized or taken into custody by a law enforcement agency that was:</P>
+<P>(i) Unlawfully possessed;</P>
+<P>(ii) Used for any unlawful purpose;</P>
+<P>(iii) Recovered from the scene of a crime;</P>
+<P>(iv) Reasonably believed to have been used or associated with the commission of a crime; or</P>
+<P>(v) Abandoned, lost, or discarded.</P>
+<P>(d) "Cartridge casing" means the metal casing that is ejected from a firearm when a round of ammunition is fired.</P>
+<P>(2) If not already enrolled, all law enforcement agencies in the state shall enroll in the bureau of alcohol, tobacco, firearms, and explosives' eTrace system, or a successor platform offering similar functionality, within 90 days of the effective date of this section. If not already participating, all law enforcement agencies in the state shall opt in to the collective data-sharing feature within the eTrace platform.</P>
+<P>(3) Whenever a law enforcement agency takes custody of a recovered firearm, the agency shall submit a trace request for the recovered firearm via the eTrace system as soon as is practicable. Law enforcement agencies shall maintain digital records of all the eTrace reports they have received from the bureau of alcohol, tobacco, firearms, and explosives.</P>
+<P>(4)(a) When a law enforcement agency takes custody of a recovered firearm that is determined to be suitable for test-firing and eligible for national integrated ballistics information network entry, the agency shall make reasonable and safe efforts to have the recovered firearm test-fired and the results of the test firing submitted to the national integrated ballistics information network or to the Washington state patrol crime laboratory for national integrated ballistics information network processing as soon as is practicable. A law enforcement agency may submit a recovered firearm to the Washington state patrol crime laboratory for evaluation, restoration, and test firing when it is unsafe for the law enforcement agency to test fire the recovered firearm.</P>
+<P>(b) When a law enforcement agency recovers a cartridge casing believed to be related to the commission of a crime or the unlawful discharge of a firearm and eligible for national integrated ballistics information network entry, the agency shall submit the cartridge casing to the national integrated ballistics information network system or to the Washington state patrol crime laboratory for national integrated ballistics information network processing as soon as is practicable.</P>
+<P>(5) Each law enforcement agency shall maintain records documenting all completed test fires and national integrated ballistics information network submissions and all instances when a firearm trace, test fire, or national integrated ballistics information network submission is not completed and the reason the trace, test fire, or national integrated ballistics information network submission could not be completed.</P>
+</BillSection>
+</BillBody>
+</Bill>

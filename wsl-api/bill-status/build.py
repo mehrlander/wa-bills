@@ -8,6 +8,11 @@ Sources, both under wsl-api/:
   snapshots/<biennium>/{legislation,prefiles,status}.json
       the daily snapshot, read for a biennium that has no pull (2027-28 now)
 
+corrections.csv, beside this script, replaces the outcome fields of a row whose
+source record is wrong, and links the Legislature's document that shows it. A
+row it changes has source "corrected". The build stops when a correction
+matches no row, or when the source record comes to agree with it.
+
 Governor's appointments (type GA) are left out: they are not legislation.
 
 The row for a measure is read from its active version, or its highest version
@@ -252,6 +257,32 @@ def chapters(table, current):
     return out
 
 
+def correct(table):
+    """Apply corrections.csv to the rows it names."""
+    rows = {(r["biennium"], r["chamber"], str(r["number"]), r["legType"]): r for r in table}
+    with open(HERE / "corrections.csv", encoding="utf-8", newline="") as fh:
+        for c in csv.DictReader(fh):
+            key = c["biennium"], c["chamber"], c["number"], c["legType"]
+            new = {k: c[k] for k in ("outcome", "chapterLaw", "effectiveDate", "finalStatus", "finalDate")}
+            if key not in rows:
+                sys.exit(f"corrections.csv: no row for {key}")
+            if all(rows[key][k] == v for k, v in new.items()):
+                sys.exit(f"corrections.csv: the source now agrees for {key}; remove the line")
+            rows[key].update(new, source="corrected")
+
+
+def misdated(table):
+    """Rows whose last action falls outside their biennium and the prefiling
+    before it: a veto override in a later session, or another bill's record."""
+    out = []
+    for r in table:
+        y, day = int(r["biennium"][:4]), r["finalDate"]
+        if day and not f"{y - 1}-11-01" <= day <= f"{y + 1}-12-31":
+            out.append({**{k: r[k] for k in ("biennium", "chamber", "number", "legType")},
+                        "reason": "last action outside the biennium", "detail": f"{day}: {r['finalStatus']}"})
+    return out
+
+
 def build():
     pulls = {p.stem: p for p in PULL.glob("*.csv")}
     snaps = {p.name: p for p in SNAP.iterdir() if (p / "legislation.json").exists()}
@@ -284,7 +315,8 @@ def build():
                               "reason": "listed in status.json, no record", "detail": f"{day}: {line}"})
         table += t
         residue += r
-    residue += chapters(table, current)
+    correct(table)
+    residue += chapters(table, current) + misdated(table)
     table.sort(key=lambda x: (x["biennium"], x["number"], x["legType"], x["chamber"]))
     residue.sort(key=lambda x: (x["biennium"], x["number"], x["legType"], x["chamber"], x["reason"], x["detail"]))
     for r in residue:

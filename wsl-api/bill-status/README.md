@@ -8,6 +8,7 @@ biennium. [`build.py`](build.py) writes both files from records already in
 |---|---|
 | [`bill-status.csv`](bill-status.csv) | bill, joint measure, floor resolution or initiative to the Legislature. Governor's appointments are left out |
 | [`residue.csv`](residue.csv) | case the table cannot settle, with the reason |
+| [`corrections.csv`](corrections.csv) | row whose source record is wrong, with the Legislature's document that shows it |
 
 ```
 python3 wsl-api/bill-status/build.py           # rewrite both files
@@ -38,7 +39,8 @@ so a cite to E2SHB 1234 joins on `H`, `1234`.
 or repeal is not in these records. `chapterLaw` omits the special session, which
 `finalStatus` carries (`C 4 L 12 E1`). `sponsor`, `req`, `approp` and
 `companion` come from the first version; `finalVersion`, `finalStatus` and
-`finalDate` from the active one. `source` is `pull` or `snapshot`.
+`finalDate` from the active one. `source` is `pull`,
+`snapshot` or `corrected`.
 
 ## `residue.csv`
 
@@ -52,6 +54,7 @@ or repeal is not in these records. `chapterLaw` omits the special session, which
 | `active versions disagree` | Two versions are marked active. The higher one is used |
 | `service returned a version twice` | Same version, different statuses. The daily snapshot, read separately, gives the same outcome for each |
 | `final version reads as replaced` | The active version's own status says it was substituted |
+| `last action outside the biennium` | A veto overridden in a later session, or a record that belongs to another bill. Check the session law |
 | `number shared with a bill` | Initiative and bill with one number in one biennium |
 | `listed in status.json, no record` | The snapshot keeps full records for bills only, so an open-biennium joint measure appears here and not in the table |
 

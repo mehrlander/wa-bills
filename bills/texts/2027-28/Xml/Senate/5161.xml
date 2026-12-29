@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Bill type="bill" xmlns="http://leg.wa.gov/2012/document"><BillHeading><RequestNumber>S-0245.1</RequestNumber><ShortBillId>SB 5161</ShortBillId><LongBillId>SENATE BILL 5161</LongBillId><Legislature>70th Legislature</Legislature><Session>2027 Regular Session</Session><Sponsors>Senator Harris</Sponsors><BillHistory><PrefiledDate>Prefiled 12/28/26.</PrefiledDate></BillHistory><BriefDescription>Restricting unnegotiated provider contract changes by health carriers.</BriefDescription></BillHeading>
+
+<BillBody>
+<BillTitle>AN ACT Relating to restricting unnegotiated provider contract changes by health carriers; reenacting and amending RCW 41.05.017; adding a new section to chapter 48.43 RCW; and creating a new section.</BillTitle>
+<EnactedClause />
+<BillSection type="new">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>1</Value><TextRun>.  </TextRun></BillSectionNumber><P>(1) The legislature finds that:</P></BillSectionHeader>
+<P>(a) A healthy insurance market and health care delivery system requires that significant changes to contracted payment and restrictions on services based on site of service reflect mutual agreement between the contracted parties;</P>
+<P>(b) Unnegotiated changes by health carriers to payment through policy changes and restrictions on coverage for services based on the care site impact availability of care and access to services for patients; and</P>
+<P>(c) Contractual relationships between health carriers, providers, and facilities are complex and need to be negotiated in their totality to ensure sustainability and access to services for patients. Sustainability, access, and continuity of care are jeopardized when carriers impose unilateral changes to the payment or the range of services covered under the contract from what was relied upon by providers and facilities in forming budgets and determining service delivery. This impacts patients by reducing, or in some cases eliminating, their access to specific services and reducing the provider's or facility's ability to financially support other needed services, maintain provider teaching programs, and provide integrated care in value-based arrangements.</P>
+<P>(2) Therefore, the legislature intends to remedy this concern by requiring that significant payment changes and restrictions on service locations be prohibited outside of the formally negotiated contract.</P>
+</BillSection>
+<BillSection type="new" action="addsect">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>2</Value><TextRun>.  </TextRun></BillSectionNumber>A new section is added to <ChapterCite><TextRun>chapter </TextRun><TitleNumber>48</TitleNumber><TextRun>.</TextRun><ChapterNumber>43</ChapterNumber><TextRun> RCW</TextRun></ChapterCite> to read as follows:</BillSectionHeader>
+<P>(1)(a) A payer may not unilaterally make a significant payment change or a restriction on site of service change to an existing provider contract with a health care provider or facility.</P>
+<P>(b) This prohibition does not affect:</P>
+<P>(i) The right of either party to a provider contract to mutually agree to a significant payment change or a restriction on site of service change; or</P>
+<P>(ii) The ability of either party to exercise their right to terminate a provider contract pursuant to the terms of the agreement.</P>
+<P>(2) For purposes of this section, the following definitions apply:</P>
+<P>(a) "Payer" means any entity that contracts with a health care provider or health care facility, or establishes billing, coding, or payment rules, guidelines, or fee schedules for health care services, including:</P>
+<P>(i) A health carrier as defined in RCW 48.43.005;</P>
+<P>(ii) A third-party administrator or administrative services-only entity that administers health benefit plans, whether fully insured or self-insured;</P>
+<P>(iii) A self-insured group, multi-employer trust, or Taft-Hartley plan;</P>
+<P>(iv) A pharmacy benefit manager or specialized benefit management organization; and</P>
+<P>(v) Any agent, designee, subcontractor, or underlying network manager acting on behalf of an entity described in (a)(i) through (iv) of this subsection (2).</P>
+<P>(b) "Provider contract" has the same meaning as in RCW 48.43.730.</P>
+<P>(c)(i) "Restriction on site of service" means a restriction of coverage or payment for services or imposition of prior authorization requirements for covered services based on the service location type that does not also apply to other types of service location types or providers, including, but not limited to, outpatient hospitals, ambulatory surgical centers, infusion centers, and physician's offices.</P>
+<P>(ii) "Restriction on site of service" does not include:</P>
+<P>(A) A restriction or authorization requirement that is based on medical necessity for the service itself, apart from the service location type for the service; or</P>
+<P>(B) A restriction when a payer determines the specific service cannot be safely performed in the service location type.</P>
+<P>(d)(i) "Significant payment change" means an action by a payer, whether by policy, guideline, or otherwise, that results in any of the following changes for a health care provider or health care facility that has a provider contract with the payer:</P>
+<P>(A) A decrease in payment amount for a service or supply to a participating health care provider or health care facility;</P>
+<P>(B) A change in the payment methodology for determining fees, payments, or reimbursement to a participating health care provider or health care facility including, but not limited to, a new or revised payer coding guideline or payer payment rule, that is not standard to the methodology agreed to in the provider contract;</P>
+<P>(C) A new requirement that services be separated or bundled that is not standard to the methodology indicated in the provider contract; or</P>
+<P>(D) A new requirement that reduces or denies payment for a service that was previously covered as a separate service, or considers it paid as part of another service without a corresponding payment increase to the other service.</P>
+<P>(ii) "Significant payment change" does not include:</P>
+<P>(A) A change required by federal or state law; or</P>
+<P>(B) A change to reflect national changes to current procedural terminology codes, healthcare common procedure coding system procedure codes, or international classification of diseases diagnosis codes, weights, or relative value units, or changes to an underlying fee schedule referenced in the contract.</P>
+<P>(3) The commissioner may adopt any rules necessary to implement this section.</P>
+</BillSection>
+<BillSection type="amendatory" action="remd">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>3</Value><TextRun>.  </TextRun></BillSectionNumber><SectionCite><TextRun>RCW </TextRun><TitleNumber>41</TitleNumber><TextRun>.</TextRun><ChapterNumber>05</ChapterNumber><TextRun>.</TextRun><SectionNumber>017</SectionNumber></SectionCite> and 2026 c 158 s 3 and 2026 c 48 s 2 are each reenacted and amended to read as follows:<Caption>Provisions applicable to health plans offered under this chapter.</Caption></BillSectionHeader>
+<P>Each health plan that provides medical insurance offered under this chapter, including plans created by insuring entities, plans not subject to the provisions of Title 48 RCW, and plans created under RCW 41.05.140, are subject to the provisions of RCW 48.43.500, 70.02.045, 48.43.505 through 48.43.535, 48.43.537, 48.43.545, 48.43.550, 70.02.110, 70.02.900, 48.43.190, 48.43.083, 48.43.0128, 48.43.780, 48.43.435, 48.43.815, 48.200.020 through 48.200.280, 48.200.300 through 48.200.320, 48.43.440, 48.43.845, 48.43.732, 48.43.850, 48.43.013, <TextRun amendingStyle="add">section 2 of this act,</TextRun> and chapter 48.49 RCW.</P>
+<History>2026 c 158 s 3; 2026 c 48 s 2. Prior: 2025 c 389 s 3; 2025 c 171 s 2; prior: 2024 c 251 s 5; 2024 c 242 s 10; prior: 2022 c 236 s 3; 2022 c 228 s 2; 2022 c 10 s 2; 2021 c 280 s 2; 2019 c 427 s 21; 2016 c 139 s 4; 2008 c 304 s 2; 2007 c 502 s 2; 2000 c 5 s 20.</History>
+<RCWNoteSection>
+<RevNote><NoteP><TextRun fontWeight="bold" readOnly="yes">Reviser's note:</TextRun><TextRun> This section was amended by 2026 c 48 s 2 and by 2026 c 158 s 3, each without reference to the other. Both amendments are incorporated in the publication of this section under RCW 1.12.025(2). For rule of construction, see RCW 1.12.025(1).</TextRun></NoteP></RevNote>
+<AnnNote><NoteP><TextRun fontWeight="bold">Finding<TextRun fontFamily="Times New Roman">—</TextRun>Intent<TextRun fontFamily="Times New Roman">—</TextRun>2026 c 158:</TextRun> See note following RCW 48.43.013.</NoteP></AnnNote>
+<AnnNote><NoteP><TextRun fontWeight="bold">Finding<TextRun fontFamily="Times New Roman">—</TextRun>Intent<TextRun fontFamily="Times New Roman">—</TextRun>2025 c 389:</TextRun> See note following RCW 48.43.732.</NoteP></AnnNote>
+<AnnNote><NoteP><TextRun fontWeight="bold">Effective date<TextRun fontFamily="Times New Roman">—</TextRun>2024 c 251:</TextRun> See note following RCW 70.41.495.</NoteP></AnnNote>
+<AnnNote><NoteP><TextRun fontWeight="bold">Short title<TextRun fontFamily="Times New Roman">—</TextRun>2021 c 280:</TextRun> See note following RCW 49.60.178.</NoteP></AnnNote>
+<AnnNote><NoteP><TextRun fontWeight="bold">Findings<TextRun fontFamily="Times New Roman">—</TextRun>Intent<TextRun fontFamily="Times New Roman">—</TextRun>Effective date<TextRun fontFamily="Times New Roman">—</TextRun>2019 c 427:</TextRun> See RCW 48.49.003 and 48.49.900.</NoteP></AnnNote>
+<AnnNote><NoteP><TextRun fontWeight="bold">Savings<TextRun fontFamily="Times New Roman">—</TextRun>Severability<TextRun fontFamily="Times New Roman">—</TextRun>Effective date<TextRun fontFamily="Times New Roman">—</TextRun>2007 c 502:</TextRun> See notes following RCW 48.43.083.</NoteP></AnnNote>
+<AnnNote><NoteP><TextRun fontWeight="bold">Intent<TextRun fontFamily="Times New Roman">—</TextRun>Purpose<TextRun fontFamily="Times New Roman">—</TextRun>2000 c 5:</TextRun> See RCW 48.43.500.</NoteP></AnnNote>
+<AnnNote><NoteP><TextRun fontWeight="bold">Application<TextRun fontFamily="Times New Roman">—</TextRun>Short title<TextRun fontFamily="Times New Roman">—</TextRun>Captions not law<TextRun fontFamily="Times New Roman">—</TextRun>Construction<TextRun fontFamily="Times New Roman">—</TextRun>Severability<TextRun fontFamily="Times New Roman">—</TextRun>Application to contracts<TextRun fontFamily="Times New Roman">—</TextRun>Effective dates<TextRun fontFamily="Times New Roman">—</TextRun>2000 c 5:</TextRun> See notes following RCW 48.43.500.</NoteP></AnnNote>
+</RCWNoteSection>
+</BillSection>
+</BillBody>
+</Bill>

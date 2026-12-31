@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Bill type="bill" xmlns="http://leg.wa.gov/2012/document"><BillHeading><RequestNumber>H-0169.1</RequestNumber><ShortBillId>HB 1182</ShortBillId><LongBillId>HOUSE BILL 1182</LongBillId><Legislature>70th Legislature</Legislature><Session>2027 Regular Session</Session><Sponsors>Representatives Barnard and Stearns</Sponsors><BillHistory><PrefiledDate>Prefiled 12/30/26.</PrefiledDate></BillHistory><BriefDescription>Integrating innovative energy technologies into the state energy strategy.</BriefDescription></BillHeading>
+
+<BillBody>
+<BillTitle>AN ACT Relating to integrating innovative energy technologies into the state energy strategy; and adding a new section to chapter 43.21F RCW.</BillTitle>
+<EnactedClause />
+<BillSection type="new" action="addsect" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>1</Value><TextRun>.  </TextRun></BillSectionNumber>A new section is added to <ChapterCite><TextRun>chapter </TextRun><TitleNumber>43</TitleNumber><TextRun>.</TextRun><ChapterNumber>21F</ChapterNumber><TextRun> RCW</TextRun></ChapterCite> to read as follows:</BillSectionHeader>
+<P>The department must ensure that starting in 2028, the state energy strategy models and incorporates innovative energy technologies. For purposes of this section, "innovative energy" means an electricity generation project that will use any of the following resources:</P>
+<P>(1) Geothermal energy;</P>
+<P>(2) Renewable hydrogen, as defined in RCW 19.405.020;</P>
+<P>(3) Nuclear fission reactors with significant improvements, including additional inherent safety features, compared to reactors operating on December 27, 2020, in the United States; or</P>
+<P>(4) Fusion energy, as defined in RCW 43.21F.092.</P>
+</BillSection>
+</BillBody>
+</Bill>

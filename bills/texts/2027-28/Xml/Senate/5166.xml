@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Bill type="bill" xmlns="http://leg.wa.gov/2012/document"><BillHeading><RequestNumber>S-0432.1</RequestNumber><ShortBillId>SB 5166</ShortBillId><LongBillId>SENATE BILL 5166</LongBillId><Legislature>70th Legislature</Legislature><Session>2027 Regular Session</Session><Sponsors>Senator Nobles</Sponsors><BillHistory><PrefiledDate>Prefiled 12/30/26.</PrefiledDate></BillHistory><BriefDescription>Protecting children's data privacy.</BriefDescription></BillHeading>
+
+<BillBody>
+<BillTitle>AN ACT Relating to children's data privacy; and adding a new chapter to Title 19 RCW.</BillTitle>
+<EnactedClause />
+<BillSection type="new" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>1</Value><TextRun>.  </TextRun></BillSectionNumber><P>The definitions in this section apply throughout this chapter unless the context clearly requires otherwise.</P></BillSectionHeader>
+<P>(1)(a) "Business" means:</P>
+<P>(i) A sole proprietorship, partnership, limited liability company, corporation, association, or other legal entity that is organized or operated for the profit or financial benefit of its shareholders or other owners, that collects consumers' personal information, or on the behalf of which such information is collected and that alone, or jointly with others, determines the purposes and means of the processing of consumers' personal information, that does business in the state of Washington, and that satisfies one or more of the following thresholds:</P>
+<P>(A) Alone or in combination, annually buys, receives for the business's commercial purposes, sells, or shares for commercial purposes, alone or in combination, the personal information of 50,000 or more consumers, households, or devices; or</P>
+<P>(B) Derives 50 percent or more of its annual revenues from selling consumers' personal information;</P>
+<P>(ii) Any entity that controls or is controlled by a business; or</P>
+<P>(iii) A joint venture or partnership composed of businesses in which each business has at least a 40 percent interest. A joint venture or partnership and each business that composes the joint venture or partnership must separately be considered a single business, except that personal information in the possession of each business and disclosed to the joint venture or partnership may not be shared with the other business.</P>
+<P>(b) "Business" does not mean state agencies as defined in RCW 43.105.020, legislative agencies, the judicial branch, local governments, tribes, or municipal corporations.</P>
+<P>(2) "Child" or "children" means a consumer or consumers who are under 18 years of age.</P>
+<P>(3) "Consumer" means a natural person who is a Washington state resident acting only in an individual or household context. "Consumer" does not include a natural person acting in a commercial or employment context.</P>
+<P>(4) "Controller" means the natural or legal person that, alone or jointly with others, determines the purposes and means of the processing of personal data.</P>
+<P>(5) "Dark pattern" means a user interface designed or manipulated with the substantial effect of subverting or impairing user autonomy, decision making, or choice.</P>
+<P>(6) "Likely to be accessed by children" means it is reasonable to expect, based on the following indicators, that the online service, product, or feature would be accessed by children:</P>
+<P>(a) The online service, product, or feature is directed to children as defined by the children's online privacy protection act, 15 U.S.C. Sec. 6501 et seq.;</P>
+<P>(b) The online service, product, or feature is determined, based on competent and reliable evidence regarding audience composition, to be routinely accessed by a significant number of children;</P>
+<P>(c) The online service, product, or feature has advertisements marketed to children;</P>
+<P>(d) The online service, product, or feature is substantially similar to or the same as an online service, product, or feature subject to (b) of this subsection;</P>
+<P>(e) The online service, product, or feature has design elements that are known to be of interest to children including, but not limited to, games, cartoons, music, and celebrities who appeal to children; or</P>
+<P>(f) A significant amount of the audience of the online service, product, or feature is determined, based on internal company research, to be children.</P>
+<P>(7)(a) "Online service" means a digital product or service that is accessible to the public, via the internet, including a website or application.</P>
+<P>(b) "Online service" does not mean any of the following:</P>
+<P>(i) A broadband access service;</P>
+<P>(ii) A telecommunications service, as defined in 47 U.S.C. Sec. 153; or</P>
+<P>(iii) The delivery or use of a physical product.</P>
+<P>(8) "Personal data" means any information that is linked or reasonably linkable to an identified or identifiable natural person. "Personal data" does not include deidentified data or publicly available information.</P>
+<P>(9) "Process" or "processing" means any operation or set of operations which are performed on personal data or on sets of personal data, whether or not by automated means, such as the collection, use, storage, disclosure, analysis, deletion, or modification of personal data.</P>
+<P>(10) "Profiling" means any form of automated processing of personal data to evaluate, analyze, or predict personal aspects concerning an identified or identifiable natural person's economic situation, health, personal preferences, interests, reliability, behavior, location, or movements.</P>
+<P>(11) "Specific geolocation data" means information derived from technology including, but not limited to, global positioning system level latitude and longitude coordinates or other mechanisms that directly identifies the specific location of a natural person within a geographic area that is equal to or less than the area of a circle with a radius of 1,850 feet. "Specific geolocation data" excludes the content of communications.</P>
+</BillSection>
+<BillSection type="new" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>2</Value><TextRun>.  </TextRun></BillSectionNumber><P>(1) A business that provides an online service, product, or feature likely to be accessed by children shall take all of the following actions:</P></BillSectionHeader>
+<P>(a) Estimate the age of child users with a reasonable level of certainty appropriate to the risks that arise from the data management practices of the business or apply the privacy and data protections afforded to children to all consumers;</P>
+<P>(b) Configure all default privacy settings provided to children by the online service, product, or feature to settings that offer a high level of privacy;</P>
+<P>(c) Provide any privacy information, terms of service, policies, and community standards concisely, prominently, and using clear language suited to the age of children likely to access that online service, product, or feature;</P>
+<P>(d) If the online service, product, or feature allows the child's parent, guardian, or any other consumer to monitor the child's online activity or track the child's location, provide an obvious signal to the child when the child is being monitored or tracked; and</P>
+<P>(e) Provide prominent, accessible, and responsive tools to help children, or if applicable their parents or guardians, exercise their privacy rights and report concerns.</P>
+<P>(2) A business that provides an online service, product, or feature likely to be accessed by children may not take any of the following actions:</P>
+<P>(a) Profile a child by default unless both of the following criteria are met:</P>
+<P>(i) The business can demonstrate it has appropriate safeguards in place to protect children; and</P>
+<P>(ii) Either the profiling is necessary to: (A) Provide the online service, product, or feature with which the child is actively and knowingly engaged; or (B) enhance the safety, privacy, or education of a child;</P>
+<P>(b) Collect, sell, share, or retain any personal data that is not necessary to provide an online service, product, or feature with which a child is knowingly engaged, unless informed consent was obtained under section 3 of this act and except as provided for under section 5 of this act;</P>
+<P>(c) Collect, sell, or share any precise geolocation information of children by default unless the collection of that precise geolocation information is strictly necessary for the business to provide the service, product, or feature requested and then only for the limited time that the collection of precise geolocation information is necessary to provide the service, product, or feature;</P>
+<P>(d) Collect any precise geolocation information of a child without providing an obvious sign to the child for the duration of that collection that precise geolocation information is being collected; or</P>
+<P>(e) Use dark patterns to lead or encourage children to provide personal data beyond what is reasonably expected to provide that online service, product, or feature to forego privacy protections.</P>
+<P>(3) An online service may not retain any personal data collected to estimate age or age range for any other purpose or retain that personal data longer than necessary to estimate age. Age assurance must be proportionate to the risks and data practice of an online service, product, or feature.</P>
+<P>(4) Nothing in subsection (2) of this section prohibits a business from processing personal data necessary to ensure the safety, integrity, or security of the service, for measurement, auditing, and system improvement, or to comply with this chapter.</P>
+</BillSection>
+<BillSection type="new" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>3</Value><TextRun>.  </TextRun></BillSectionNumber><P>(1) For the purposes of section 2(2)(b) of this act, to process personal data of a child user where such processing is not strictly necessary to provide an online service, product, or feature with which a child user is knowingly engaged, informed consent must be obtained from the child user, either through a device communication or signal through a request. Requests for such informed consent must:</P></BillSectionHeader>
+<P>(a) Be made separately from any other transaction or part of a transaction;</P>
+<P>(b) Be made in the absence of any mechanism that has the purpose or substantial effect of obscuring, subverting, or impairing a covered user's decision making regarding authorization for the processing;</P>
+<P>(c) Clearly and conspicuously state that the processing for which the consent is requested is not strictly necessary, and that the covered user may decline without preventing continued use of the website, online service, online application, mobile application, or connected device; and</P>
+<P>(d) Clearly present an option to refuse to provide consent as the most prominent option.</P>
+<P>(2) Informed consent under this section, once given, must be freely revocable at any time, and must be at least as easy to revoke as it was to provide.</P>
+<P>(3) If a child declines to provide or revokes informed consent for processing, another request may not be made for such processing for the following calendar year; however, an operator may make available a mechanism that a child can use at his or her discretion to provide consent.</P>
+<P>(4) Except where processing is strictly necessary to provide a product, service, or feature, an operator may not withhold, degrade, lower the quality, or increase the price of any product, service, or feature to a child due to the operator not obtaining verifiable parental consent under 15 U.S.C. Sec. 6502 and its implementing regulations or informed consent under this section.</P>
+</BillSection>
+<BillSection type="new" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>4</Value><TextRun>.  </TextRun></BillSectionNumber><P>(1) A business that provides an online service, product, or feature likely to be accessed by children shall take reasonable steps to prevent the following risks of harm to children:</P></BillSectionHeader>
+<P>(a) Reasonably foreseeable physical or financial harm;</P>
+<P>(b) Severe and reasonably foreseeable psychological or emotional harm to a reasonable child;</P>
+<P>(c) Highly offensive intrusions on privacy rights protected by state or federal law; or</P>
+<P>(d) Adverse discrimination in violations of state or federal law.</P>
+<P>(2) Nothing in this section may be construed to:</P>
+<P>(a) Impose a duty to monitor, screen, or remove third-party content;</P>
+<P>(b) Restrict lawful speech; or</P>
+<P>(c) Require any specific content ranking, recommendation, or editorial outcomes.</P>
+</BillSection>
+<BillSection type="new" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>5</Value><TextRun>.  </TextRun></BillSectionNumber><P>(1) The obligations imposed on a business by this chapter may not restrict a business's ability to:</P></BillSectionHeader>
+<P>(a) Comply with federal, state, or local laws, rules, or regulations;</P>
+<P>(b) Comply with a civil, criminal, or regulatory inquiry, investigation, subpoena, or summons by federal, state, local, or other governmental authorities;</P>
+<P>(c) Cooperate with law enforcement agencies concerning conduct or activity that the controller or processor reasonably and in good faith believes may violate federal, state, or local laws, rules, or regulations;</P>
+<P>(d) Investigate, establish, exercise, prepare for, or defend legal claims;</P>
+<P>(e) Provide a product or service specifically requested by a consumer, perform a contract to which the consumer is a party, or take steps at the request of the consumer prior to entering into a contract;</P>
+<P>(f) Take immediate steps to protect an interest that is essential for the life of the consumer or of another natural person, and where the processing cannot be manifestly based on another legal basis;</P>
+<P>(g) Prevent, detect, protect against, or respond to security incidents, identity theft, fraud, harassment, malicious or deceptive activities, or any illegal activity; preserve the integrity or security of systems; or investigate, report, or prosecute those responsible for any such action;</P>
+<P>(h) Engage in public or peer-reviewed scientific, historical, or statistical research in the public interest that adheres to all other applicable ethics and privacy laws and is approved, monitored, and governed by an institutional review board, human subjects research ethics review board, or a similar independent oversight entity that determines:</P>
+<P>(i) If the research is likely to provide substantial benefits that do not exclusively accrue to the controller;</P>
+<P>(ii) The expected benefits of the research outweigh the privacy risks; and</P>
+<P>(iii) If the business has implemented reasonable safeguards to mitigate privacy risks associated with research, including any risks associated with reidentification; or</P>
+<P>(i) Assist another business or third party with any of the obligations under this subsection.</P>
+<P>(2) The obligations imposed on a business under this chapter do not restrict a business's ability to collect, use, or retain data to:</P>
+<P>(a) Identify and repair technical errors that impair existing or intended functionality; or</P>
+<P>(b) Perform solely internal operations that are reasonably aligned with the expectations of the consumer based on the consumer's existing relationship with the controller, or are otherwise compatible with processing in furtherance of the provision of a product or service specifically requested by a consumer or the performance of a contract to which the consumer is a party when those internal operations are performed during, and not following, the consumer's relationship with the controller.</P>
+<P>(3) The obligations imposed on a business under this chapter do not apply where compliance by the business with this chapter would violate an evidentiary privilege under Washington law and do not prevent a business from providing personal data concerning a consumer to a person covered by an evidentiary privilege under Washington law as part of a privileged communication.</P>
+<P>(4) A business that discloses personal data to a third-party controller or processor in compliance with the requirements of this chapter is not in violation of this chapter if the recipient processes such personal data in violation of this chapter, provided that, at the time of disclosing the personal data, the disclosing business did not have actual knowledge that the recipient intended to commit a violation. A third-party controller or processor receiving personal data from a business in compliance with the requirements of this chapter is likewise not in violation of this chapter for the obligations of the business from which it receives such personal data.</P>
+<P>(5) Obligations imposed on controllers and processors under this chapter may not:</P>
+<P>(a) Adversely affect the rights or freedoms of any persons, such as exercising the right of free speech pursuant to the First Amendment to the United States Constitution; or</P>
+<P>(b) Apply to the processing of personal data by a natural person in the course of a purely personal or household activity.</P>
+<P>(6) Processing personal data solely for the purposes expressly identified in subsection (1)(a) through (g) of this section does not, by itself, make an entity a controller with respect to the processing.</P>
+<P>(7) If a business processes personal data pursuant to an exemption in this section, the controller bears the burden of demonstrating that the processing qualifies for the exemption and complies with the requirements in subsection (8) of this section.</P>
+<P>(8)(a) Personal data that is processed by a business pursuant to this section must not be processed for any purpose other than those expressly listed in this section.</P>
+<P>(b) Personal data that is processed by a controller pursuant to this section may be processed solely to the extent that such processing is: (i) Necessary, reasonable, and proportionate to the purposes listed in this section; (ii) adequate, relevant, and limited to what is necessary in relation to the specific purpose or purposes listed in this section; and (iii) insofar as possible, taking into account the nature and purpose of processing the personal data, subjected to reasonable administrative, technical, and physical measures to protect the confidentiality, integrity, and accessibility of the personal data, and to reduce reasonably foreseeable risks of harm to consumers.</P>
+</BillSection>
+<BillSection type="new" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>6</Value><TextRun>.  </TextRun></BillSectionNumber><P>The legislature finds that the practices covered by this chapter are matters vitally affecting the public interest for the purpose of applying the consumer protection act, chapter 19.86 RCW. A violation of this chapter is not reasonable in relation to the development and preservation of business and is an unfair or deceptive act in trade or commerce and an unfair method of competition for the purpose of applying the consumer protection act, chapter 19.86 RCW.</P></BillSectionHeader>
+</BillSection>
+<BillSection type="new" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>7</Value><TextRun>.  </TextRun></BillSectionNumber><P>If any provision of this act or its application to any person or circumstance is held invalid, the remainder of the act or the application of the provision to other persons or circumstances is not affected.</P></BillSectionHeader>
+</BillSection>
+<BillSection type="new" action="addchap" xmlns="http://leg.wa.gov/2012/document">
+<BillSectionHeader><BillSectionNumber><TextRun>Sec. </TextRun><Value>8</Value><TextRun>.  </TextRun></BillSectionNumber><P>Sections 1 through 6 of this act constitute a new chapter in <TitleCite><TextRun>Title </TextRun><TitleNumber>19</TitleNumber><TextRun> RCW</TextRun></TitleCite>.</P></BillSectionHeader>
+</BillSection>
+</BillBody>
+</Bill>
